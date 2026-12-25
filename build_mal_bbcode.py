@@ -133,32 +133,32 @@ def main():
     completed_bb = build_clickable_rows(completed, "c", version, per_row=5) or "[color=#ffd6eb]No recently completed anime.[/color]"
     favs_bb = build_clickable_rows(favs, "f", version, per_row=3)
 
-    bbcode = f"""[center]
+        bbcode = f"""[center]
 [img]{BASE_URL}/assets/heroimage.png[/img]
 
 
-[size=110][color=#ff66b2]✧  ⛧  ✦  [/color][color=#ff2a85]━━━━━━━━[/color][color=#ff66b2]  ✦  ⛧  ✧[/color][/size]
-[size=280][b][color=#ff2a85]G[/color][color=#ff4d99]O[/color][color=#ff75b5]D[/color][color=#ffb3d9]B[/color][color=#ffffff]R[/color][color=#ffb3d9]A[/color][color=#ff75b5]N[/color][color=#ff2a85]D[/color][/b][/size]
-[size=95][color=#ffd6eb][i]Late-night anime rot, questionable taste, and zero sleep.[/i][/color][/size]
-[size=90][color=#ff66b2]✦ Pour a glass and judge my list ✦[/color][/size]
+[size=110][color=#d9468f]✧  ⛧  ✦  [/color][color=#ff2a85]━━━━━━━━[/color][color=#d9468f]  ✦  ⛧  ✧[/color][/size]
+[size=280][b][color=#ff2a85]G[/color][color=#e62e8a]O[/color][color=#cc3399]D[/color][color=#a855f7]B[/color][color=#a855f7]R[/color][color=#cc3399]A[/color][color=#e62e8a]N[/color][color=#ff2a85]D[/color][/b][/size]
+[size=95][color=#c94b86][i]Late-night anime rot, questionable taste, and zero sleep.[/i][/color][/size]
+[size=90][color=#ff2a85]✦ Pour a glass and judge my list ✦[/color][/size]
 
 
 
-[size=130][b][color=#ff2a85]✦[/color] [color=#ffffff]WATCHING THIS SEASON[/color] [color=#ff2a85]✦[/color][/b][/size]
+[size=130][b][color=#a855f7]✦[/color] [color=#ff2a85]WATCHING THIS SEASON[/color] [color=#a855f7]✦[/color][/b][/size]
 [color=#ff2a85]━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/color]
 
 {watching_bb}
 
 
 
-[size=130][b][color=#ff2a85]✦[/color] [color=#ffffff]LAST COMPLETED ANIME[/color] [color=#ff2a85]✦[/color][/b][/size]
+[size=130][b][color=#a855f7]✦[/color] [color=#ff2a85]LAST COMPLETED ANIME[/color] [color=#a855f7]✦[/color][/b][/size]
 [color=#ff2a85]━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/color]
 
 {completed_bb}
 
 
 
-[size=130][b][color=#ff2a85]✦[/color] [color=#ffffff]3×3 FAVORITES[/color] [color=#ff2a85]✦[/color][/b][/size]
+[size=130][b][color=#a855f7]✦[/color] [color=#ff2a85]3×3 FAVORITES[/color] [color=#a855f7]✦[/color][/b][/size]
 [color=#ff2a85]━━━━━━━━━━━━━━━━━━━━━━━━━━━━[/color]
 
 {favs_bb}
@@ -169,9 +169,10 @@ def main():
 
 [img]{footer_url}[/img]
 
-[size=85][color=#ff2a85]✧ ━━━  [/color][color=#ffd6eb]G O D B R A N D[/color][color=#ff2a85]  ━━━ ✧[/color][/size]
+[size=85][color=#ff2a85]✧ ━━━  [/color][color=#a855f7]G O D B R A N D[/color][color=#ff2a85]  ━━━ ✧[/color][/size]
 [/center]
 """
+
 
     with open("mal-bbcode.txt", "w", encoding="utf-8") as f:
         f.write(bbcode)
