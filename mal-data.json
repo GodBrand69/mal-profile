@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-25T10:05:39.225Z",
+  "updatedAt": "2026-12-25T13:43:08.886Z",
   "watching": [
     {
       "title": "Ao no Hako Season 2",
-      "image": "https://cdn.myanimelist.net/r/192x272/images/anime/1990/160267.jpg?s=b99b929bf9e48d31ce9931f35f92262a",
+      "image": "https://cdn.myanimelist.net/images/anime/1990/160267.jpg?s=b99b929bf9e48d31ce9931f35f92262a",
       "url": "https://myanimelist.net/anime/61323/Ao_no_Hako_Season_2",
       "watched": 0,
       "total": 12,
@@ -11,39 +11,15 @@
     },
     {
       "title": "Black Clover 2nd Season",
-      "image": "https://cdn.myanimelist.net/r/192x272/images/anime/1857/160133.jpg?s=77bb36327760fdf8aab37577b17a58a3",
+      "image": "https://cdn.myanimelist.net/images/anime/1857/160133.jpg?s=77bb36327760fdf8aab37577b17a58a3",
       "url": "https://myanimelist.net/anime/61967/Black_Clover_2nd_Season",
       "watched": 0,
       "total": 13,
       "score": 0
     },
     {
-      "title": "Hotaru no Yomeiri",
-      "image": "https://cdn.myanimelist.net/r/192x272/images/anime/1172/159893.jpg?s=e54eefc0cbe4ddea0ae6e3b1574d1447",
-      "url": "https://myanimelist.net/anime/63293/Hotaru_no_Yomeiri",
-      "watched": 0,
-      "total": 12,
-      "score": 0
-    },
-    {
-      "title": "Koori no Jouheki 2nd Season",
-      "image": "https://cdn.myanimelist.net/r/192x272/images/anime/1963/159754.jpg?s=9bfc2f34d376875336e507f4a747381e",
-      "url": "https://myanimelist.net/anime/64534/Koori_no_Jouheki_2nd_Season",
-      "watched": 0,
-      "total": 13,
-      "score": 0
-    },
-    {
-      "title": "Kusuriya no Hitorigoto 3rd Season",
-      "image": "https://cdn.myanimelist.net/r/192x272/images/anime/1028/160277.jpg?s=eef74d5d5301357cbb08360abbe7d621",
-      "url": "https://myanimelist.net/anime/61987/Kusuriya_no_Hitorigoto_3rd_Season",
-      "watched": 0,
-      "total": 12,
-      "score": 0
-    },
-    {
       "title": "One Piece",
-      "image": "https://cdn.myanimelist.net/r/192x272/images/anime/1244/138851.jpg?s=efa0bb34987933dc15f7869a6049838d",
+      "image": "https://cdn.myanimelist.net/images/anime/1244/138851.jpg?s=efa0bb34987933dc15f7869a6049838d",
       "url": "https://myanimelist.net/anime/21/One_Piece",
       "watched": 1145,
       "total": 0,
@@ -51,7 +27,7 @@
     },
     {
       "title": "Seitokai ni mo Ana wa Aru!",
-      "image": "https://cdn.myanimelist.net/r/192x272/images/anime/1877/160134.jpg?s=bc3296adf5c2bab2afc61ac5c88628ed",
+      "image": "https://cdn.myanimelist.net/images/anime/1877/160134.jpg?s=bc3296adf5c2bab2afc61ac5c88628ed",
       "url": "https://myanimelist.net/anime/61578/Seitokai_ni_mo_Ana_wa_Aru",
       "watched": 0,
       "total": 12,
@@ -59,23 +35,15 @@
     },
     {
       "title": "Steel Ball Run: JoJo no Kimyou na Bouken",
-      "image": "https://cdn.myanimelist.net/r/192x272/images/anime/1065/158884.jpg?s=7dcb1b9f87de3035bdc30cee2bc7e8ca",
+      "image": "https://cdn.myanimelist.net/images/anime/1065/158884.jpg?s=7dcb1b9f87de3035bdc30cee2bc7e8ca",
       "url": "https://myanimelist.net/anime/61469/Steel_Ball_Run__JoJo_no_Kimyou_na_Bouken",
       "watched": 0,
       "total": 0,
       "score": 0
     },
     {
-      "title": "Toaru Anbu no Item",
-      "image": "https://cdn.myanimelist.net/r/192x272/images/anime/1531/159988.jpg?s=ce63f482ea73168706573c7955dfcbb4",
-      "url": "https://myanimelist.net/anime/61014/Toaru_Anbu_no_Item",
-      "watched": 0,
-      "total": 11,
-      "score": 0
-    },
-    {
       "title": "Tokyo Revengers: Santen Sensou-hen",
-      "image": "https://cdn.myanimelist.net/r/192x272/images/anime/1321/159720.jpg?s=22c0b41f8ae6229a317e5e4cefd104b0",
+      "image": "https://cdn.myanimelist.net/images/anime/1321/159720.jpg?s=22c0b41f8ae6229a317e5e4cefd104b0",
       "url": "https://myanimelist.net/anime/59088/Tokyo_Revengers__Santen_Sensou-hen",
       "watched": 0,
       "total": 13,
@@ -84,100 +52,168 @@
   ],
   "completed": [
     {
-      "title": "Chitose-kun wa Ramune Bin no Naka Part 2",
-      "image": "https://cdn.myanimelist.net/r/192x272/images/anime/1903/159669.jpg?s=2fd871df02b4ac138207b987e7b527ba",
-      "url": "https://myanimelist.net/anime/62484/Chitose-kun_wa_Ramune_Bin_no_Naka_Part_2",
+      "title": "Fate/strange Fake",
+      "image": "https://cdn.myanimelist.net/images/anime/1752/150192.jpg?s=26f9f533c92a86b1a5460f794aa81afb",
+      "url": "https://myanimelist.net/anime/55830/Fate_strange_Fake",
+      "watched": 13,
+      "total": 13,
+      "score": 8,
+      "finishDate": "31-03-26"
+    },
+    {
+      "title": "5-toubun no Hanayome*",
+      "image": "https://cdn.myanimelist.net/images/anime/1915/145336.jpg?s=f94f196c7c05951cbfa19d07754b12b2",
+      "url": "https://myanimelist.net/anime/58755/5-toubun_no_Hanayome",
+      "watched": 2,
+      "total": 2,
+      "score": 8,
+      "finishDate": "31-01-26"
+    },
+    {
+      "title": "5-toubun no Hanayome∽",
+      "image": "https://cdn.myanimelist.net/images/anime/1567/135752.jpg?s=13aada14efb340a5d79e8cd92d1d24b6",
+      "url": "https://myanimelist.net/anime/54915/5-toubun_no_Hanayome∽",
+      "watched": 2,
+      "total": 2,
+      "score": 8,
+      "finishDate": "31-01-26"
+    },
+    {
+      "title": "5-toubun no Hanayome Movie",
+      "image": "https://cdn.myanimelist.net/images/anime/1037/122516.jpg?s=13ca0975d7b7e24ecf4d1857737fe039",
+      "url": "https://myanimelist.net/anime/48548/5-toubun_no_Hanayome_Movie",
+      "watched": 1,
+      "total": 1,
+      "score": 8,
+      "finishDate": "31-01-26"
+    },
+    {
+      "title": "3-gatsu no Lion",
+      "image": "https://cdn.myanimelist.net/images/anime/1590/154000.jpg?s=3c1542f94c1d28ea5b8a3a7d58745e05",
+      "url": "https://myanimelist.net/anime/31646/3-gatsu_no_Lion",
+      "watched": 22,
+      "total": 22,
+      "score": 8,
+      "finishDate": "30-10-26"
+    },
+    {
+      "title": "Re:Zero kara Hajimeru Isekai Seikatsu 4th Season",
+      "image": "https://cdn.myanimelist.net/images/anime/1540/155824.jpg?s=f4eca8c81501dcfc51d5f2d4be4ba711",
+      "url": "https://myanimelist.net/anime/61316/Re_Zero_kara_Hajimeru_Isekai_Seikatsu_4th_Season",
+      "watched": 19,
+      "total": 19,
+      "score": 9,
+      "finishDate": "30-09-26"
+    },
+    {
+      "title": "Kimi ga Shinu made Koi wo Shitai",
+      "image": "https://cdn.myanimelist.net/images/anime/1096/158712.jpg?s=f96e7a1093e03f260d815e14f0405ad9",
+      "url": "https://myanimelist.net/anime/61126/Kimi_ga_Shinu_made_Koi_wo_Shitai",
+      "watched": 13,
+      "total": 13,
+      "score": 8,
+      "finishDate": "30-09-26"
+    },
+    {
+      "title": "Jigokuraku 2nd Season",
+      "image": "https://cdn.myanimelist.net/images/anime/1772/154456.jpg?s=9533247e34c8d5527e5367e4c78c97b8",
+      "url": "https://myanimelist.net/anime/55825/Jigokuraku_2nd_Season",
+      "watched": 12,
+      "total": 12,
+      "score": 7,
+      "finishDate": "30-03-26"
+    },
+    {
+      "title": "Seihantai na Kimi to Boku",
+      "image": "https://cdn.myanimelist.net/images/anime/1140/154457.jpg?s=a4f9df8e0fc7ac20379cfaf6c135036d",
+      "url": "https://myanimelist.net/anime/60371/Seihantai_na_Kimi_to_Boku",
+      "watched": 12,
+      "total": 12,
+      "score": 9,
+      "finishDate": "30-03-26"
+    },
+    {
+      "title": "5-toubun no Hanayome ∬",
+      "image": "https://cdn.myanimelist.net/images/anime/1775/109514.jpg?s=8659b1f06c2b4ee7d50d8bf9c433dea8",
+      "url": "https://myanimelist.net/anime/39783/5-toubun_no_Hanayome_∬",
+      "watched": 12,
+      "total": 12,
+      "score": 8,
+      "finishDate": "30-01-26"
+    },
+    {
+      "title": "Shunkashuutou Daikousha: Haru no Mai",
+      "image": "https://cdn.myanimelist.net/images/anime/1993/156385.jpg?s=fdf28f66f8cb81c036a488264684d89b",
+      "url": "https://myanimelist.net/anime/61443/Shunkashuutou_Daikousha__Haru_no_Mai",
+      "watched": 14,
+      "total": 14,
+      "score": 8,
+      "finishDate": "29-06-26"
+    },
+    {
+      "title": "[Oshi no Ko] 3rd Season",
+      "image": "https://cdn.myanimelist.net/images/anime/1979/153329.jpg?s=f210d53288f5ec35ce6a5d6436a31b94",
+      "url": "https://myanimelist.net/anime/60058/Oshi_no_Ko_3rd_Season",
       "watched": 11,
       "total": 11,
-      "score": 8
+      "score": 8,
+      "finishDate": "29-03-26"
+    }
+  ],
+  "favorites3x3": [
+    {
+      "malId": 31646,
+      "title": "March Comes in Like a Lion",
+      "image": "",
+      "url": "https://myanimelist.net/anime/31646"
     },
     {
-      "title": "Chitose-kun wa Ramune Bin no Naka Recap",
-      "image": "https://cdn.myanimelist.net/r/192x272/images/anime/1012/160389.jpg?s=ac0eb2172f45bc469128c3d6bf5644dd",
-      "url": "https://myanimelist.net/anime/65111/Chitose-kun_wa_Ramune_Bin_no_Naka_Recap",
-      "watched": 1,
-      "total": 1,
-      "score": 6
+      "malId": 42938,
+      "title": "Fruits Basket: The Final",
+      "image": "",
+      "url": "https://myanimelist.net/anime/42938"
     },
     {
-      "title": "Doumo, Suki na Hito ni Horegusuri wo Irai sareta Majo desu.",
-      "image": "https://cdn.myanimelist.net/r/192x272/images/anime/1165/160033.jpg?s=a9b770463e6144e1cd7e7796df6e8290",
-      "url": "https://myanimelist.net/anime/63409/Doumo_Suki_na_Hito_ni_Horegusuri_wo_Irai_sareta_Majo_desu",
-      "watched": 12,
-      "total": 12,
-      "score": 7
+      "malId": 14813,
+      "title": "Oregairu",
+      "image": "",
+      "url": "https://myanimelist.net/anime/14813"
     },
     {
-      "title": "Dark Summoner to Dekiteiru",
-      "image": "https://cdn.myanimelist.net/r/192x272/images/anime/1357/159860.jpg?s=6313758192d314bb476da4c9bf04dbe7",
-      "url": "https://myanimelist.net/anime/63509/Dark_Summoner_to_Dekiteiru",
-      "watched": 12,
-      "total": 12,
-      "score": 6
+      "malId": 2001,
+      "title": "Gurren Lagann",
+      "image": "",
+      "url": "https://myanimelist.net/anime/2001"
     },
     {
-      "title": "FX Senshi Kurumi-chan",
-      "image": "https://cdn.myanimelist.net/r/192x272/images/anime/1928/160253.jpg?s=03b19ac914b6eaa9a703a8103ca30cba",
-      "url": "https://myanimelist.net/anime/63337/FX_Senshi_Kurumi-chan",
-      "watched": 12,
-      "total": 12,
-      "score": 7
+      "malId": 17074,
+      "title": "Monogatari Series: Second Season",
+      "image": "",
+      "url": "https://myanimelist.net/anime/17074"
     },
     {
-      "title": "Fool Night",
-      "image": "https://cdn.myanimelist.net/r/192x272/images/anime/1565/160885.jpg?s=ae3960b1ccbb935ec87640ec2324c9c3",
-      "url": "https://myanimelist.net/anime/64459/Fool_Night",
-      "watched": 12,
-      "total": 12,
-      "score": 8
+      "malId": 37450,
+      "title": "Rascal Does Not Dream of Bunny Girl Senpai",
+      "image": "",
+      "url": "https://myanimelist.net/anime/37450"
     },
     {
-      "title": "Hunter x Hunter (2011)",
-      "image": "https://cdn.myanimelist.net/r/192x272/images/anime/1337/99013.jpg?s=011b146df50b9c132d126f0d9d270048",
-      "url": "https://myanimelist.net/anime/11061/Hunter_x_Hunter_2011",
-      "watched": 148,
-      "total": 148,
-      "score": 9
+      "malId": 38524,
+      "title": "Attack on Titan Season 3 Part 2",
+      "image": "",
+      "url": "https://myanimelist.net/anime/38524"
     },
     {
-      "title": "Seishun Buta Yarou wa Santa Claus no Yume wo Minai",
-      "image": "https://cdn.myanimelist.net/r/192x272/images/anime/1823/149858.jpg?s=1156b2defa8e73e213e17a621be3db77",
-      "url": "https://myanimelist.net/anime/57433/Seishun_Buta_Yarou_wa_Santa_Claus_no_Yume_wo_Minai",
-      "watched": 13,
-      "total": 13,
-      "score": 8
+      "malId": 9253,
+      "title": "Steins;Gate",
+      "image": "",
+      "url": "https://myanimelist.net/anime/9253"
     },
     {
-      "title": "Seishun Buta Yarou wa Randoseru Girl no Yume wo Minai",
-      "image": "https://cdn.myanimelist.net/r/192x272/images/anime/1937/138379.jpg?s=fde2b4523a2ace3c24c0bb24b3a378c2",
-      "url": "https://myanimelist.net/anime/54870/Seishun_Buta_Yarou_wa_Randoseru_Girl_no_Yume_wo_Minai",
-      "watched": 1,
-      "total": 1,
-      "score": 8
-    },
-    {
-      "title": "Horimiya",
-      "image": "https://cdn.myanimelist.net/r/192x272/images/anime/1695/111486.jpg?s=09bb0aa26d6a24eaee2f2cc4b1971830",
-      "url": "https://myanimelist.net/anime/42897/Horimiya",
-      "watched": 13,
-      "total": 13,
-      "score": 8
-    },
-    {
-      "title": "Ponkotsu Fuuki Iin to Skirt-take ga Futekisetsu na JK no Hanashi",
-      "image": "https://cdn.myanimelist.net/r/192x272/images/anime/1484/155726.jpg?s=dab17ff571e2ddc31f00ca9787f66bcc",
-      "url": "https://myanimelist.net/anime/61425/Ponkotsu_Fuuki_Iin_to_Skirt-take_ga_Futekisetsu_na_JK_no_Hanashi",
-      "watched": 12,
-      "total": 12,
-      "score": 7
-    },
-    {
-      "title": "Mayonaka Heart Tune",
-      "image": "https://cdn.myanimelist.net/r/192x272/images/anime/1769/152823.jpg?s=618acf64f9e1654a263104983070785d",
-      "url": "https://myanimelist.net/anime/61211/Mayonaka_Heart_Tune",
-      "watched": 12,
-      "total": 12,
-      "score": 7
+      "malId": 21,
+      "title": "One Piece",
+      "image": "",
+      "url": "https://myanimelist.net/anime/21"
     }
   ]
 }
