@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GODBRAND // AFTER HOURS</title>
+
+  <!-- Google Fonts: Inter & Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: '#070509',
+            card: '#100a14',
+            hotpink: '#ff2a85',
+            blush: '#ff66b2',
+            softpink: '#ffd6eb',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ============================================================
+       DRUNKEN GODDESS REFLUX — COMPACT GOTHIC GIRLYPOP THEME
+       ============================================================ */
+    body {
+      background-color: #070509;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      /* Subtle repeating dark wave/lace pattern tinted faintly with deep pink/plum */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='34' viewBox='0 0 68 34'%3E%3Cpath d='M0 34 C17 34 17 17 34 17 C51 17 51 34 68 34 M-34 34 C-17 34 -17 17 0 17 M68 17 C85 17 85 34 102 34 M0 17 C17 17 17 0 34 0 C51 0 51 17 68 17' fill='none' stroke='%23ff2a85' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E");
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+    /* Main Narrow Container */
+    .page-shell {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 18px 40px;
+    }
+
+    /* Top & Bottom Hero-Style Banners */
+    .hero-banner,
+    .bottom-banner {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 42, 133, 0.55);
+      background-color: #100a14;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), 0 0 18px rgba(255, 42, 133, 0.16);
+    }
+
+    .hero-banner {
+      height: 160px;
+    }
+
+    .bottom-banner {
+      height: 150px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-banner {
+        height: 220px;
+      }
+      .bottom-banner {
+        height: 210px;
+      }
+    }
+
+    /* Animated Dark-Pink Placeholder Background */
+    .reflux-placeholder {
+      background:
+        radial-gradient(circle at 18% 28%, rgba(255, 42, 133, 0.22), transparent 52%),
+        radial-gradient(circle at 82% 72%, rgba(255, 102, 178, 0.16), transparent 52%),
+        linear-gradient(125deg, #070509, #1b0819, #0e0812, #250920);
+      background-size: 260% 260%;
+      animation: refluxGlow 10s ease infinite;
+    }
+
+    @keyframes refluxGlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Title Glow */
+    .title-glow {
+      text-shadow: 0 0 18px rgba(255, 42, 133, 0.5), 0 0 3px rgba(255, 102, 178, 0.35);
+    }
+
+    /* ============================================================
+       SIDE-BY-SIDE COMPACT ANIME LISTS (MAL BOILERPLATE STYLE)
+       ============================================================ */
+    .lists-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 679px) {
+      .lists-split {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    /* Tight 4-Column Micro Poster Grid Inside Each Side */
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    /* Small & Sweet Uniform Poster Tile (~85px wide, strict 2:3 ratio) */
+    .poster-tile {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: #100a14;
+      border: 1px solid rgba(255, 42, 133, 0.28);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .poster-tile:hover {
+      transform: translateY(-3px) scale(1.03);
+      border-color: #ff2a85;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.8), 0 0 14px rgba(255, 42, 133, 0.55);
+      z-index: 10;
+    }
+
+    /* Hover-Only Title Overlay */
+    .poster-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      padding: 6px;
+      background: linear-gradient(180deg, rgba(7, 5, 9, 0.05) 15%, rgba(255, 42, 133, 0.25) 60%, rgba(7, 5, 9, 0.94) 100%);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .poster-tile:hover .poster-overlay,
+    .poster-tile:focus-visible .poster-overlay {
+      opacity: 1;
+    }
+
+    /* Fallback Art Tile */
+    .poster-art-bg {
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255, 42, 133, 0.26), transparent 68%),
+        linear-gradient(180deg, #1a0c1e 0%, #09050c 100%);
+    }
+
+    /* 2-line clamp for hover title */
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #070509; }
+    ::-webkit-scrollbar-thumb { background: #ff2a85; border-radius: 999px; }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-hotpink selection:text-void">
+
+  <main class="page-shell space-y-8">
+
+    <!-- ============================================================
+         1. TOP HERO BANNER
+         ============================================================ -->
+    <section aria-label="Hero Banner">
+      <div class="hero-banner reflux-placeholder flex items-center justify-center">
+        <!-- Live Hero Banner Image / GIF -->
+        <img
+          id="hero-banner-img"
+          src=""
+          alt="Hero Banner"
+          class="hidden absolute inset-0 w-full h-full object-cover object-center"
+        />
+
+        <!-- Subtle Vignette -->
+        <div class="absolute inset-0 bg-gradient-to-t from-void/75 via-transparent to-void/30 pointer-events-none"></div>
+
+        <!-- Inline SVG Demonic Girlypop Corner Accents -->
+        <svg class="absolute top-3 left-3.5 w-5 h-5 text-hotpink drop-shadow-[0_0_6px_rgba(255,42,133,0.9)] pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" />
+        </svg>
+        <svg class="absolute top-3 right-3.5 w-5 h-5 text-blush drop-shadow-[0_0_6px_rgba(255,102,178,0.9)] pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" />
+        </svg>
+
+        <!-- Placeholder Prompt (hidden once CONFIG.heroBannerUrl is set) -->
+        <div id="hero-banner-placeholder" class="relative z-10 text-center px-4 space-y-1.5">
+          <!-- Tiny Inline SVG Devil Wings + Horns -->
+          <svg width="54" height="18" viewBox="0 0 68 22" fill="none" class="mx-auto drop-shadow-[0_0_6px_rgba(255,42,133,0.85)]" aria-hidden="true">
+            <path d="M22 20 C14 17, 7 10, 4 2 C10 6, 17 10, 24 13 Z" fill="#ff2a85" stroke="#ff66b2" stroke-width="1"/>
+            <path d="M46 20 C54 17, 61 10, 64 2 C58 6, 51 10, 44 13 Z" fill="#ff2a85" stroke="#ff66b2" stroke-width="1"/>
+          </svg>
+          <p class="font-mono text-[11px] sm:text-xs tracking-[0.16em] text-softpink uppercase font-bold">
+            HERO BANNER / GIF — set CONFIG.heroBannerUrl
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. COMPACT TITLE & INTRO BLOCK
+         ============================================================ -->
+    <section class="flex flex-col items-center text-center space-y-3.5">
+      <!-- Title with Tiny Pink Devil-Heart Accent -->
+      <div class="inline-flex items-center gap-2.5">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="drop-shadow-[0_0_6px_rgba(255,42,133,0.9)] shrink-0" aria-hidden="true">
+          <path d="M5 6 L8 2 L10 6 Z" fill="#ff2a85"/>
+          <path d="M19 6 L16 2 L14 6 Z" fill="#ff2a85"/>
+          <path d="M12 21 C12 21 3.5 14.8 3.5 9.2 C3.5 6.4 5.7 4.5 8.2 4.5 C9.9 4.5 11.2 5.4 12 6.8 C12.8 5.4 14.1 4.5 15.8 4.5 C18.3 4.5 20.5 6.4 20.5 9.2 C20.5 14.8 12 21 12 21Z" fill="#ff2a85" stroke="#ff66b2" stroke-width="1"/>
+        </svg>
+        <h1 id="page-title" class="text-2xl sm:text-3xl font-black tracking-tight text-white title-glow uppercase">
+          GODBRAND // AFTER HOURS
+        </h1>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="drop-shadow-[0_0_6px_rgba(255,42,133,0.9)] shrink-0" aria-hidden="true">
+          <path d="M5 6 L8 2 L10 6 Z" fill="#ff2a85"/>
+          <path d="M19 6 L16 2 L14 6 Z" fill="#ff2a85"/>
+          <path d="M12 21 C12 21 3.5 14.8 3.5 9.2 C3.5 6.4 5.7 4.5 8.2 4.5 C9.9 4.5 11.2 5.4 12 6.8 C12.8 5.4 14.1 4.5 15.8 4.5 C18.3 4.5 20.5 6.4 20.5 9.2 C20.5 14.8 12 21 12 21Z" fill="#ff2a85" stroke="#ff66b2" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <!-- Compact Dark Translucent Bio Box -->
+      <div class="w-full max-w-[520px] px-5 py-3.5 rounded-xl bg-card/85 backdrop-blur-md border border-hotpink/35 shadow-[0_0_20px_rgba(255,42,133,0.1)]">
+        <p id="bio-text" class="text-xs sm:text-sm text-softpink/95 leading-relaxed">
+          Late-night anime rot, questionable taste, and zero sleep. Pour a glass and judge my list.
+        </p>
+      </div>
+
+      <!-- Compact Action & Status Row -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 pt-0.5">
+        <a
+          id="mal-profile-btn"
+          href="https://myanimelist.net/profile/GodBrandxDD"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-hotpink/15 hover:bg-hotpink text-softpink hover:text-void border border-hotpink/55 font-mono text-[11px] font-bold tracking-wider transition-all duration-200 shadow-[0_0_12px_rgba(255,42,133,0.2)] hover:shadow-[0_0_18px_rgba(255,42,133,0.6)]"
+        >
+          <span id="mal-btn-label">MAL: GodBrandxDD</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+
+        <span
+          id="sync-status-badge"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-card border border-blush/35 font-mono text-[10px] tracking-wider text-blush"
+        >
+          <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-blush animate-pulse"></span>
+          <span id="sync-status-text">PREVIEW MODE</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. SIDE-BY-SIDE ANIME LISTS (SMALL & SWEET 4-COL TILES)
+         ============================================================ -->
+    <section aria-label="Anime Lists" class="lists-split pt-1">
+      <!-- LEFT: Watching This Season -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between border-b border-hotpink/30 pb-1.5">
+          <h2 class="text-sm font-extrabold tracking-wide text-white uppercase flex items-center gap-1.5">
+            <span class="text-hotpink text-xs">✦</span>
+            Watching this season
+          </h2>
+          <span id="watching-count" class="font-mono text-[10px] text-blush/90">8</span>
+        </div>
+
+        <div id="watching-grid" class="poster-grid">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- RIGHT: Last Completed Anime -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between border-b border-hotpink/30 pb-1.5">
+          <h2 class="text-sm font-extrabold tracking-wide text-white uppercase flex items-center gap-1.5">
+            <span class="text-blush text-xs">✦</span>
+            Last completed anime
+          </h2>
+          <span id="completed-count" class="font-mono text-[10px] text-blush/90">12</span>
+        </div>
+
+        <div id="completed-grid" class="poster-grid">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. COMPACT 3x3 SHOWCASE
+         ============================================================ -->
+    <section class="space-y-4 pt-2">
+      <!-- Header + Gothic Sparkle Divider -->
+      <div class="flex flex-col items-center text-center space-y-1.5">
+        <h2 class="text-sm sm:text-base font-extrabold tracking-wider text-white uppercase title-glow">
+          3×3 Favorites
+        </h2>
+        <div class="flex items-center justify-center gap-2.5 w-44" aria-hidden="true">
+          <span class="h-px flex-1 bg-gradient-to-r from-transparent to-hotpink/75"></span>
+          <svg class="w-3.5 h-3.5 text-hotpink drop-shadow-[0_0_6px_rgba(255,42,133,0.9)]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" />
+          </svg>
+          <span class="h-px flex-1 bg-gradient-to-l from-transparent to-hotpink/75"></span>
+        </div>
+      </div>
+
+      <!-- Glowing 3x3 Frame (max-width: 420px) -->
+      <div
+        id="grid-3x3-frame"
+        class="max-w-[420px] mx-auto p-2.5 rounded-xl bg-card/90 border border-hotpink/45 shadow-[0_10px_28px_rgba(0,0,0,0.75),0_0_20px_rgba(255,42,133,0.16)]"
+      >
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. BOTTOM HERO-STYLE GIF BANNER
+         ============================================================ -->
+    <section aria-label="Bottom Banner" class="pt-1">
+      <div class="bottom-banner reflux-placeholder flex items-center justify-center">
+        <!-- Live Bottom Banner Image / GIF -->
+        <img
+          id="bottom-banner-img"
+          src=""
+          alt="Bottom Banner"
+          class="hidden absolute inset-0 w-full h-full object-cover object-center"
+        />
+
+        <!-- Subtle Vignette -->
+        <div class="absolute inset-0 bg-gradient-to-t from-void/75 via-transparent to-void/30 pointer-events-none"></div>
+
+        <!-- Corner Gothic Sparkles -->
+        <svg class="absolute bottom-3 left-3.5 w-5 h-5 text-blush drop-shadow-[0_0_6px_rgba(255,102,178,0.9)] pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" />
+        </svg>
+        <svg class="absolute bottom-3 right-3.5 w-5 h-5 text-hotpink drop-shadow-[0_0_6px_rgba(255,42,133,0.9)] pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" />
+        </svg>
+
+        <!-- Placeholder Prompt (hidden once CONFIG.bottomGifUrl is set) -->
+        <div id="bottom-banner-placeholder" class="relative z-10 text-center px-4 space-y-1.5">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="mx-auto drop-shadow-[0_0_6px_rgba(255,42,133,0.9)]" aria-hidden="true">
+            <path d="M12 21 C12 21 3.5 14.8 3.5 9.2 C3.5 6.4 5.7 4.5 8.2 4.5 C9.9 4.5 11.2 5.4 12 6.8 C12.8 5.4 14.1 4.5 15.8 4.5 C18.3 4.5 20.5 6.4 20.5 9.2 C20.5 14.8 12 21 12 21Z" fill="#ff2a85" stroke="#ff66b2" stroke-width="1"/>
+          </svg>
+          <p class="font-mono text-[11px] sm:text-xs tracking-[0.16em] text-softpink uppercase font-bold">
+            BOTTOM BANNER / GIF — set CONFIG.bottomGifUrl
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. MINIMAL FOOTER
+         ============================================================ -->
+    <footer class="pt-1 text-center">
+      <p id="footer-text" class="font-mono text-[10px] text-softpink/45 tracking-wider">
+        GodBrandxDD • auto-synced via GitHub Actions
+      </p>
+    </footer>
+
+  </main>
+
+  <!-- ============================================================
+       CONFIG & MAL AUTO-SYNC SCRIPT
+       ============================================================ -->
+  <script>
+    /**
+     * ============================================================
+     * EASY CONFIGURATION — EDIT YOUR TEXT & IMAGE LINKS HERE
+     * Leave any URL empty ("") to keep the stylized placeholder.
+     * ============================================================
+     */
+    const CONFIG = {
+      malUsername: "GodBrandxDD",
+      title: "GODBRAND // AFTER HOURS",
+      bio: "Late-night anime rot, questionable taste, and zero sleep. Pour a glass and judge my list.",
+      heroBannerUrl: "",      // Direct URL (.gif / .png / .jpg) for top hero banner
+      bottomGifUrl: "",       // Direct URL (.gif / .png / .jpg) for bottom banner
+      grid3x3ImageUrl: "",    // Direct URL to a single 1:1 3x3 image (overrides grid3x3Items)
+      grid3x3Items: [         // Optional: 9 clickable 3x3 tiles if not using a single image
+        { title: "Monogatari Series", image: "", url: "https://myanimelist.net/anime/5081" },
+        { title: "Chainsaw Man", image: "", url: "https://myanimelist.net/anime/44511" },
+        { title: "Nana", image: "", url: "https://myanimelist.net/anime/877" },
+        { title: "Bocchi the Rock!", image: "", url: "https://myanimelist.net/anime/47917" },
+        { title: "Cyberpunk: Edgerunners", image: "", url: "https://myanimelist.net/anime/42310" },
+        { title: "Call of the Night", image: "", url: "https://myanimelist.net/anime/50346" },
+        { title: "Kaguya-sama", image: "", url: "https://myanimelist.net/anime/37999" },
+        { title: "Dandadan", image: "", url: "https://myanimelist.net/anime/57334" },
+        { title: "Frieren", image: "", url: "https://myanimelist.net/anime/52991" },
+      ],
+    };
+
+    // Preview-mode placeholders (8 watching, 12 completed) shown before mal-data.json exists
+    const PREVIEW_WATCHING = [
+      { title: "Frieren: Beyond Journey's End S2", watched: 8, total: 12, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
+      { title: "Sakamoto Days", watched: 9, total: 12, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
+      { title: "The Apothecary Diaries S2", watched: 10, total: 24, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
+      { title: "Solo Leveling: Arise", watched: 7, total: 13, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
+      { title: "Medalist", watched: 6, total: 13, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
+      { title: "Zenshu.", watched: 5, total: 12, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
+      { title: "Blue Box", watched: 14, total: 25, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
+      { title: "Ave Mujica", watched: 8, total: 13, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
+    ];
+
+    const PREVIEW_COMPLETED = [
+      { title: "Dandadan", score: 9, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
+      { title: "Look Back", score: 10, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
+      { title: "Makeine: Too Many Losing Heroines!", score: 9, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
+      { title: "Orb: On the Movements of the Earth", score: 9, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
+      { title: "Girls Band Cry", score: 9, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
+      { title: "Dungeon Meshi", score: 9, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
+      { title: "Monogatari: Off & Monster Season", score: 10, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
+      { title: "Oshi no Ko S2", score: 8, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
+      { title: "Alya Sometimes Hides Her Feelings", score: 8, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
+      { title: "Pseudo Harem", score: 8, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
+      { title: "Jellyfish Can't Swim in the Night", score: 8, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
+      { title: "Train to the End of the World", score: 9, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
+    ];
+
+    /**
+     * Applies CONFIG text, profile links, top/bottom banners, and 3x3 showcase.
+     */
+    function applyConfig() {
+      document.title = CONFIG.title;
+      document.getElementById("page-title").textContent = CONFIG.title;
+      document.getElementById("bio-text").textContent = CONFIG.bio;
+      document.getElementById("mal-btn-label").textContent = `MAL: ${CONFIG.malUsername}`;
+      document.getElementById("mal-profile-btn").href = `https://myanimelist.net/profile/${CONFIG.malUsername}`;
+      document.getElementById("footer-text").textContent = `${CONFIG.malUsername} • auto-synced via GitHub Actions`;
+
+      // Top Hero Banner
+      if (CONFIG.heroBannerUrl) {
+        const img = document.getElementById("hero-banner-img");
+        img.src = CONFIG.heroBannerUrl;
+        img.classList.remove("hidden");
+        document.getElementById("hero-banner-placeholder").classList.add("hidden");
+      }
+
+      // Bottom Hero-Style Banner
+      if (CONFIG.bottomGifUrl) {
+        const img = document.getElementById("bottom-banner-img");
+        img.src = CONFIG.bottomGifUrl;
+        img.classList.remove("hidden");
+        document.getElementById("bottom-banner-placeholder").classList.add("hidden");
+      }
+
+      // 3x3 Showcase
+      const frame = document.getElementById("grid-3x3-frame");
+      if (CONFIG.grid3x3ImageUrl) {
+        frame.innerHTML = `
+          <div class="aspect-square w-full rounded-lg overflow-hidden border border-hotpink/30">
+            <img src="${CONFIG.grid3x3ImageUrl}" alt="3x3 Favorites" class="w-full h-full object-cover" />
+          </div>
+        `;
+      } else {
+        const items = CONFIG.grid3x3Items.slice(0, 9);
+        frame.innerHTML = `
+          <div class="grid grid-cols-3 gap-2">
+            ${items.map((item, idx) => {
+              const label = item.title || `Slot 0${idx + 1}`;
+              const href = item.url || `https://myanimelist.net/profile/${CONFIG.malUsername}`;
+              if (item.image) {
+                return `
+                  <a href="${href}" target="_blank" rel="noopener noreferrer" title="${label}"
+                     class="aspect-square rounded-md overflow-hidden border border-hotpink/30 relative group block hover:border-hotpink transition-colors">
+                    <img src="${item.image}" alt="${label}" loading="lazy" class="w-full h-full object-cover" />
+                    <div class="poster-overlay">
+                      <span class="text-[10px] font-semibold text-white leading-tight line-clamp-2">${label}</span>
+                    </div>
+                  </a>
+                `;
+              }
+              return `
+                <a href="${href}" target="_blank" rel="noopener noreferrer" title="${label}"
+                   class="aspect-square rounded-md border border-hotpink/25 poster-art-bg flex flex-col items-center justify-center p-2 text-center hover:border-hotpink hover:shadow-[0_0_12px_rgba(255,42,133,0.35)] transition-all">
+                  <span class="text-hotpink text-xs mb-1">✦</span>
+                  <span class="font-mono text-[10px] text-softpink/85 leading-tight line-clamp-2">${label}</span>
+                </a>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+    }
+
+    /**
+     * Renders a single compact poster tile with corner badge & hover-only title.
+     */
+    function createPosterTile(anime, cornerBadge, fallbackCode) {
+      const media = anime.image
+        ? `<img
+            src="${anime.image}"
+            alt="${anime.title}"
+            loading="lazy"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div style="display:none;" class="absolute inset-0 poster-art-bg flex-col items-center justify-center p-1.5 text-center">
+            <span class="text-hotpink text-xs mb-0.5">✦</span>
+            <span class="font-mono text-[9px] text-softpink/75">${fallbackCode}</span>
+          </div>`
+        : `<div class="absolute inset-0 poster-art-bg flex flex-col items-center justify-center p-1.5 text-center">
+            <span class="text-hotpink text-xs mb-0.5">✦</span>
+            <span class="font-mono text-[9px] text-softpink/75">${fallbackCode}</span>
+          </div>`;
+
+      return `
+        <a
+          href="${anime.url || 'https://myanimelist.net/'}"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="${anime.title}"
+          class="poster-tile"
+        >
+          ${media}
+
+          <!-- Tiny Corner Badge -->
+          ${cornerBadge ? `
+            <span class="absolute top-1 right-1 px-1 py-0.5 rounded bg-void/85 border border-hotpink/50 font-mono text-[8px] font-bold text-softpink leading-none backdrop-blur-sm">
+              ${cornerBadge}
+            </span>
+          ` : ""}
+
+          <!-- Hover-Only Dark-Pink Title Overlay -->
+          <div class="poster-overlay">
+            <span class="text-[10px] font-semibold text-white leading-tight line-clamp-2">
+              ${anime.title}
+            </span>
+          </div>
+        </a>
+      `;
+    }
+
+    /**
+     * Populates both Watching and Last Completed side-by-side grids.
+     */
+    function renderLists(watching, completed) {
+      const watchingEl = document.getElementById("watching-grid");
+      const completedEl = document.getElementById("completed-grid");
+
+      const last12 = completed.slice(0, 12);
+      document.getElementById("watching-count").textContent = `${watching.length}`;
+      document.getElementById("completed-count").textContent = `${last12.length}`;
+
+      watchingEl.innerHTML = watching
+        .map((anime, idx) => {
+          const badge = anime.watched ? `EP ${anime.watched}` : "WATCH";
+          return createPosterTile(anime, badge, `W${String(idx + 1).padStart(2, "0")}`);
+        })
+        .join("");
+
+      completedEl.innerHTML = last12
+        .map((anime, idx) => {
+          const badge = anime.score ? `★ ${anime.score}` : "DONE";
+          return createPosterTile(anime, badge, `C${String(idx + 1).padStart(2, "0")}`);
+        })
+        .join("");
+    }
+
+    /**
+     * Fetches ./mal-data.json generated by GitHub Actions.
+     * Falls back cleanly to preview placeholders if not yet available.
+     */
+    async function loadMalData() {
+      const badge = document.getElementById("sync-status-badge");
+      const badgeText = document.getElementById("sync-status-text");
+      const dot = document.getElementById("sync-dot");
+
+      try {
+        const res = await fetch("./mal-data.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("mal-data.json not found");
+        const data = await res.json();
+
+        const watching = Array.isArray(data.watching) && data.watching.length ? data.watching : PREVIEW_WATCHING;
+        const completed = Array.isArray(data.completed) && data.completed.length ? data.completed : PREVIEW_COMPLETED;
+
+        renderLists(watching, completed);
+
+        badgeText.textContent = "MAL LIVE SYNC";
+        badge.classList.replace("border-blush/35", "border-hotpink/70");
+        badge.classList.replace("text-blush", "text-hotpink");
+        dot.classList.replace("bg-blush", "bg-hotpink");
+      } catch (err) {
+        renderLists(PREVIEW_WATCHING, PREVIEW_COMPLETED);
+        badgeText.textContent = "PREVIEW MODE";
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      applyConfig();
+      loadMalData();
+    });
+  </script>
+</body>
+</html>
