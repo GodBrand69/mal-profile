@@ -2,9 +2,9 @@ name: Sync MAL Data
 
 on:
   schedule:
-    # Runs automatically every 6 hours
+    # Refresh every 6 hours.
     - cron: "0 */6 * * *"
-  workflow_dispatch: # Allows manual one-click runs from the Actions tab
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -16,51 +16,93 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch MAL Watching & Last 12 Completed
+      - name: Fetch seasonal watching and last 12 completed
         env:
           MAL_USER: "GodBrandxDD"
         run: |
-          node -e '
-            const fs = require("fs");
-            const user = process.env.MAL_USER;
+          node <<'NODE'
+          const fs = require("node:fs");
+          const user = process.env.MAL_USER;
+          const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-            async function fetchList(url) {
-              const res = await fetch(url, {
-                headers: { "User-Agent": "Mozilla/5.0" }
-              });
-              if (!res.ok) throw new Error(`MAL fetch failed: ${res.status}`);
-              return res.json();
+          async function fetchJson(url) {
+            const response = await fetch(url, {
+              headers: {
+                "User-Agent": "Mozilla/5.0 (compatible; GodBrandMALSync/1.0)",
+                "Accept": "application/json"
+              }
+            });
+            if (!response.ok) throw new Error(`Request failed (${response.status}): ${url}`);
+            return response.json();
+          }
+
+          function getMalId(anime) {
+            const fromUrl = anime.anime_url?.match(/\/anime\/(\d+)/)?.[1];
+            return Number(anime.anime_id || fromUrl || 0);
+          }
+
+          async function fetchCurrentSeasonIds() {
+            const ids = new Set();
+            let page = 1;
+            let hasNext = true;
+
+            // Jikan's /seasons/now endpoint contains shows airing in the current anime season.
+            while (hasNext) {
+              const payload = await fetchJson(`https://api.jikan.moe/v4/seasons/now?page=${page}`);
+              for (const anime of payload.data || []) {
+                if (anime.mal_id) ids.add(Number(anime.mal_id));
+              }
+              hasNext = Boolean(payload.pagination?.has_next_page);
+              page += 1;
+              if (hasNext) await sleep(450); // Stay below Jikan's public rate limit.
             }
+            return ids;
+          }
 
-            (async () => {
-              // status=1 = Currently Watching | status=2&order=5 = Completed sorted by Last Updated
-              const watchingRaw = await fetchList(`https://myanimelist.net/animelist/${user}/load.json?status=1&offset=0`);
-              const completedRaw = await fetchList(`https://myanimelist.net/animelist/${user}/load.json?status=2&order=5&offset=0`);
+          function mapItem(anime) {
+            const id = getMalId(anime);
+            return {
+              malId: id,
+              title: anime.anime_title,
+              image: anime.anime_image_path || "",
+              url: id ? `https://myanimelist.net/anime/${id}` : `https://myanimelist.net${anime.anime_url || ""}`,
+              watched: Number(anime.num_watched_episodes || 0),
+              total: Number(anime.anime_num_episodes || 0),
+              score: Number(anime.score || 0)
+            };
+          }
 
-              const mapItem = (a) => ({
-                title: a.anime_title,
-                image: a.anime_image_path,
-                url: `https://myanimelist.net${a.anime_url}`,
-                watched: a.num_watched_episodes || 0,
-                total: a.anime_num_episodes || 0,
-                score: a.score || 0
-              });
+          (async () => {
+            const [watchingRaw, completedRaw, currentSeasonIds] = await Promise.all([
+              fetchJson(`https://myanimelist.net/animelist/${encodeURIComponent(user)}/load.json?status=1&offset=0`),
+              fetchJson(`https://myanimelist.net/animelist/${encodeURIComponent(user)}/load.json?status=2&order=5&offset=0`),
+              fetchCurrentSeasonIds()
+            ]);
 
-              const output = {
-                updatedAt: new Date().toISOString(),
-                watching: watchingRaw.map(mapItem),
-                completed: completedRaw.slice(0, 12).map(mapItem)
-              };
+            // Keep only entries that are both on this user's MAL Watching list and airing now.
+            const seasonalWatching = (watchingRaw || [])
+              .filter((anime) => currentSeasonIds.has(getMalId(anime)))
+              .map(mapItem);
 
-              fs.writeFileSync("mal-data.json", JSON.stringify(output, null, 2));
-              console.log(`Synced ${output.watching.length} watching & ${output.completed.length} completed.`);
-            })();
-          '
+            const output = {
+              updatedAt: new Date().toISOString(),
+              season: "current",
+              watching: seasonalWatching,
+              completed: (completedRaw || []).slice(0, 12).map(mapItem)
+            };
+
+            fs.writeFileSync("mal-data.json", JSON.stringify(output, null, 2) + "\n");
+            console.log(`Synced ${output.watching.length} currently airing shows from ${user}'s Watching list and ${output.completed.length} completed shows.`);
+          })().catch((error) => {
+            console.error(error);
+            process.exitCode = 1;
+          });
+          NODE
 
       - name: Commit updated mal-data.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add mal-data.json
-          git diff --staged --quiet || git commit -m "chore: auto-sync MAL list"
+          git diff --staged --quiet || git commit -m "chore: auto-sync seasonal MAL list"
           git push
