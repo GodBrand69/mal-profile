@@ -1,0 +1,66 @@
+name: Sync MAL Data
+
+on:
+  schedule:
+    # Runs automatically every 6 hours
+    - cron: "0 */6 * * *"
+  workflow_dispatch: # Allows manual one-click runs from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch MAL Watching & Last 12 Completed
+        env:
+          MAL_USER: "GodBrandxDD"
+        run: |
+          node -e '
+            const fs = require("fs");
+            const user = process.env.MAL_USER;
+
+            async function fetchList(url) {
+              const res = await fetch(url, {
+                headers: { "User-Agent": "Mozilla/5.0" }
+              });
+              if (!res.ok) throw new Error(`MAL fetch failed: ${res.status}`);
+              return res.json();
+            }
+
+            (async () => {
+              // status=1 = Currently Watching | status=2&order=5 = Completed sorted by Last Updated
+              const watchingRaw = await fetchList(`https://myanimelist.net/animelist/${user}/load.json?status=1&offset=0`);
+              const completedRaw = await fetchList(`https://myanimelist.net/animelist/${user}/load.json?status=2&order=5&offset=0`);
+
+              const mapItem = (a) => ({
+                title: a.anime_title,
+                image: a.anime_image_path,
+                url: `https://myanimelist.net${a.anime_url}`,
+                watched: a.num_watched_episodes || 0,
+                total: a.anime_num_episodes || 0,
+                score: a.score || 0
+              });
+
+              const output = {
+                updatedAt: new Date().toISOString(),
+                watching: watchingRaw.map(mapItem),
+                completed: completedRaw.slice(0, 12).map(mapItem)
+              };
+
+              fs.writeFileSync("mal-data.json", JSON.stringify(output, null, 2));
+              console.log(`Synced ${output.watching.length} watching & ${output.completed.length} completed.`);
+            })();
+          '
+
+      - name: Commit updated mal-data.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add mal-data.json
+          git diff --staged --quiet || git commit -m "chore: auto-sync MAL list"
+          git push
