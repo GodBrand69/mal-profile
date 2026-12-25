@@ -187,14 +187,15 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Build clickable MAL BBCode & assets
+      - name: Build HD MAL grids & zero-maintenance BBCode
         run: |
           pip install pillow
           python build_mal_bbcode.py
 
-      - name: Commit updated MAL data, tiles & BBCode
+      - name: Commit updated MAL data, HD grids & BBCode
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add mal-data.json mal-bbcode.txt assets/watching_grid.png assets/completed_grid.png assets/3x3.png assets/footerimg.gif assets/header_*.png          git diff --staged --quiet || git commit -m "chore: auto-sync MAL data & clickable BBCode"
+          git add mal-data.json mal-bbcode.txt assets/watching_grid.png assets/completed_grid.png assets/3x3.png assets/footerimg.gif assets/header_*.png
+          git diff --staged --quiet || git commit -m "chore: auto-sync MAL data & HD grids"
           git push
