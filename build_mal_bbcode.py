@@ -129,11 +129,11 @@ def main():
 
     footer_url = convert_footer_webp()
 
-    watching_bb = build_clickable_rows(watching, "w", version, per_row=5) or "[color=#ffd6eb]No seasonal anime right now.[/color]"
-    completed_bb = build_clickable_rows(completed, "c", version, per_row=5) or "[color=#ffd6eb]No recently completed anime.[/color]"
+    watching_bb = build_clickable_rows(watching, "w", version, per_row=5) or "[color=#c94b86]No seasonal anime right now.[/color]"
+    completed_bb = build_clickable_rows(completed, "c", version, per_row=5) or "[color=#c94b86]No recently completed anime.[/color]"
     favs_bb = build_clickable_rows(favs, "f", version, per_row=3)
 
-        bbcode = f"""[center]
+    bbcode = f"""[center]
 [img]{BASE_URL}/assets/heroimage.png[/img]
 
 
@@ -173,10 +173,9 @@ def main():
 [/center]
 """
 
-
     with open("mal-bbcode.txt", "w", encoding="utf-8") as f:
         f.write(bbcode)
-    print("Built clean spaced HD tiles, spiced GODBRAND header, and mal-bbcode.txt")
+    print("Built clean spaced HD tiles, light/dark-safe BBCode, and mal-bbcode.txt")
 
 
 if __name__ == "__main__":
