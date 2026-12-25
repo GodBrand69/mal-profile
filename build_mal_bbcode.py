@@ -2,6 +2,7 @@ import io
 import json
 import os
 import re
+import time
 import urllib.request
 from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
@@ -43,11 +44,11 @@ def round_corners(im: Image.Image, radius: int):
 def make_tile(
     img_url: str,
     out_path: str,
-    w: int = 112,
-    h: int = 168,
-    pad_x: int = 5,
-    pad_y: int = 5,
-    radius: int = 9,
+    w: int = 106,
+    h: int = 159,
+    pad_x: int = 7,
+    pad_y: int = 7,
+    radius: int = 10,
     focus_y: float = 0.15,
 ):
     tile = Image.new("RGBA", (w, h), CARD)
@@ -61,6 +62,7 @@ def make_tile(
     draw = ImageDraw.Draw(tile)
     draw.rounded_rectangle([0, 0, w - 1, h - 1], radius=radius, outline=HOTPINK, width=2)
 
+    # Transparent outer padding creates clean gaps between every poster
     canvas = Image.new("RGBA", (w + pad_x * 2, h + pad_y * 2), (0, 0, 0, 0))
     canvas.paste(tile, (pad_x, pad_y), tile)
     canvas.save(out_path, "PNG")
@@ -91,12 +93,12 @@ def convert_footer_webp():
         return f"{BASE_URL}/assets/footerimg.webp"
 
 
-def build_clickable_rows(items, prefix: str, per_row: int = 5):
+def build_clickable_rows(items, prefix: str, version: int, per_row: int = 5):
     lines = []
     for i in range(0, len(items), per_row):
         chunk = items[i : i + per_row]
         row = "".join(
-            f"[url={a['url']}][img]{BASE_URL}/assets/tiles/{prefix}{i + j}.png[/img][/url]"
+            f"[url={a['url']}][img]{BASE_URL}/assets/tiles/{prefix}{i + j}.png?v={version}[/img][/url]"
             for j, a in enumerate(chunk)
         )
         lines.append(row)
@@ -105,6 +107,8 @@ def build_clickable_rows(items, prefix: str, per_row: int = 5):
 
 def main():
     os.makedirs("assets/tiles", exist_ok=True)
+    version = int(time.time())
+
     with open("mal-data.json", "r", encoding="utf-8") as f:
         data = json.load(f)
 
@@ -112,28 +116,29 @@ def main():
     completed = data.get("completed", [])[:10]
     favs = data.get("favorites3x3", [])[:9]
 
-    # Crisp HD individual poster tiles (no badges)
+    # Clean HD posters with spacing and zero tags/scores
     for idx, a in enumerate(watching):
-        make_tile(a.get("image", ""), f"assets/tiles/w{idx}.png", w=112, h=168)
+        make_tile(a.get("image", ""), f"assets/tiles/w{idx}.png", w=106, h=159, pad_x=7, pad_y=7)
 
     for idx, a in enumerate(completed):
-        make_tile(a.get("image", ""), f"assets/tiles/c{idx}.png", w=112, h=168)
+        make_tile(a.get("image", ""), f"assets/tiles/c{idx}.png", w=106, h=159, pad_x=7, pad_y=7)
 
-    # Crisp HD individual 3x3 square tiles (clickable!)
+    # Clean HD clickable 3x3 square tiles with spacing
     for idx, a in enumerate(favs):
-        make_tile(a.get("image", ""), f"assets/tiles/f{idx}.png", w=160, h=160, pad_x=4, pad_y=4, radius=8, focus_y=0.18)
+        make_tile(a.get("image", ""), f"assets/tiles/f{idx}.png", w=154, h=154, pad_x=6, pad_y=6, radius=9, focus_y=0.18)
 
     footer_url = convert_footer_webp()
 
-    watching_bb = build_clickable_rows(watching, "w", per_row=5) or "[color=#ffd6eb]No seasonal anime right now.[/color]"
-    completed_bb = build_clickable_rows(completed, "c", per_row=5) or "[color=#ffd6eb]No recently completed anime.[/color]"
-    favs_bb = build_clickable_rows(favs, "f", per_row=3)
+    watching_bb = build_clickable_rows(watching, "w", version, per_row=5) or "[color=#ffd6eb]No seasonal anime right now.[/color]"
+    completed_bb = build_clickable_rows(completed, "c", version, per_row=5) or "[color=#ffd6eb]No recently completed anime.[/color]"
+    favs_bb = build_clickable_rows(favs, "f", version, per_row=3)
 
     bbcode = f"""[center]
 [img]{BASE_URL}/assets/heroimage.png[/img]
 
 
-[size=200][b][color=#ff2a85]✦[/color] [color=#ffffff]GODBRAND[/color] [color=#ff2a85]✦[/color][/b][/size]
+[size=110][color=#ff66b2]✧  ⛧  ✦  [/color][color=#ff2a85]━━━━━━━━[/color][color=#ff66b2]  ✦  ⛧  ✧[/color][/size]
+[size=280][b][color=#ff2a85]G[/color][color=#ff4d99]O[/color][color=#ff75b5]D[/color][color=#ffb3d9]B[/color][color=#ffffff]R[/color][color=#ffb3d9]A[/color][color=#ff75b5]N[/color][color=#ff2a85]D[/color][/b][/size]
 [size=95][color=#ffd6eb][i]Late-night anime rot, questionable taste, and zero sleep.[/i][/color][/size]
 [size=90][color=#ff66b2]✦ Pour a glass and judge my list ✦[/color][/size]
 
@@ -164,13 +169,13 @@ def main():
 
 [img]{footer_url}[/img]
 
-[size=80][color=#ff66b2]GODBRAND • auto-synced via GitHub Actions[/color][/size]
+[size=85][color=#ff2a85]✧ ━━━  [/color][color=#ffd6eb]G O D B R A N D[/color][color=#ff2a85]  ━━━ ✧[/color][/size]
 [/center]
 """
 
     with open("mal-bbcode.txt", "w", encoding="utf-8") as f:
         f.write(bbcode)
-    print("Built crisp clickable HD tiles (watching, completed, 3x3) and clean BBCode.")
+    print("Built clean spaced HD tiles, spiced GODBRAND header, and mal-bbcode.txt")
 
 
 if __name__ == "__main__":
