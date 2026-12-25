@@ -121,6 +121,15 @@
       transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
+    .poster-tile img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      background: #08060b;
+    }
+
     .poster-tile:hover {
       transform: translateY(-3px) scale(1.03);
       border-color: #ff2a85;
@@ -407,7 +416,7 @@
       if (CONFIG.grid3x3ImageUrl) {
         frame.innerHTML = `
           <div class="aspect-square w-full rounded-lg overflow-hidden border border-hotpink/30">
-            <img src="${CONFIG.grid3x3ImageUrl}" alt="3x3 Favorites" class="w-full h-full object-cover" />
+            <img src="${CONFIG.grid3x3ImageUrl}" alt="3x3 Favorites" class="w-full h-full object-contain" />
           </div>
         `;
         return;
@@ -424,7 +433,7 @@
                  id="tile-3x3-${idx}"
                  class="aspect-[2/3] rounded-md overflow-hidden border border-hotpink/30 poster-art-bg relative group flex flex-col items-center justify-center text-center hover:border-hotpink hover:shadow-[0_0_12px_rgba(255,42,133,0.45)] transition-all">
                 ${item.image
-                  ? `<img src="${item.image}" alt="${label}" loading="lazy" class="w-full h-full object-cover" />
+                  ? `<img src="${item.image}" alt="${label}" loading="lazy" class="w-full h-full object-contain" />
                      <div class="poster-overlay">
                        <span class="text-[10px] font-semibold text-white leading-tight line-clamp-2">${label}</span>
                      </div>`
@@ -470,7 +479,7 @@
           const tile = document.getElementById(`tile-3x3-${i}`);
           if (tile) {
             tile.innerHTML = `
-              <img src="${imgUrl}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover" onerror="this.remove();" />
+              <img src="${imgUrl}" alt="${item.title}" loading="lazy" class="w-full h-full object-contain" onerror="this.remove();" />
               <div class="poster-overlay">
                 <span class="text-[10px] font-semibold text-white leading-tight line-clamp-2">${item.title}</span>
               </div>
@@ -499,7 +508,7 @@
             src="${anime.image}"
             alt="${anime.title}"
             loading="lazy"
-            class="w-full h-full object-cover"
+            class="w-full h-full object-contain"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
           <div style="display:none;" class="absolute inset-0 poster-art-bg flex-col items-center justify-center p-1.5 text-center">
