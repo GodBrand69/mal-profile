@@ -189,10 +189,21 @@ jobs:
             })();
           '
 
-      - name: Commit updated mal-data.json
+      - name: Set up Python & Playwright
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Screenshot full website for MAL Profile
+        run: |
+          pip install playwright
+          playwright install chromium
+          python screenshot.py
+
+      - name: Commit updated mal-data.json & profile screenshot
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add mal-data.json
-          git diff --staged --quiet || git commit -m "chore: auto-sync MAL list & 3x3 posters"
+          git add mal-data.json assets/mal-profile.png
+          git diff --staged --quiet || git commit -m "chore: auto-sync MAL list & profile image"
           git push
