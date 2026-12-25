@@ -40,20 +40,17 @@
       background-color: #070509;
       color: #ffffff;
       font-family: 'Inter', sans-serif;
-      /* Subtle repeating dark wave/lace pattern tinted faintly with deep pink/plum */
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='34' viewBox='0 0 68 34'%3E%3Cpath d='M0 34 C17 34 17 17 34 17 C51 17 51 34 68 34 M-34 34 C-17 34 -17 17 0 17 M68 17 C85 17 85 34 102 34 M0 17 C17 17 17 0 34 0 C51 0 51 17 68 17' fill='none' stroke='%23ff2a85' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E");
       background-attachment: fixed;
       min-height: 100vh;
     }
 
-    /* Main Narrow Container */
     .page-shell {
       max-width: 860px;
       margin: 0 auto;
       padding: 20px 18px 40px;
     }
 
-    /* Top & Bottom Hero-Style Banners */
     .hero-banner,
     .bottom-banner {
       position: relative;
@@ -65,24 +62,14 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), 0 0 18px rgba(255, 42, 133, 0.16);
     }
 
-    .hero-banner {
-      height: 160px;
-    }
-
-    .bottom-banner {
-      height: 150px;
-    }
+    .hero-banner { height: 160px; }
+    .bottom-banner { height: 150px; }
 
     @media (min-width: 640px) {
-      .hero-banner {
-        height: 220px;
-      }
-      .bottom-banner {
-        height: 210px;
-      }
+      .hero-banner { height: 220px; }
+      .bottom-banner { height: 210px; }
     }
 
-    /* Animated Dark-Pink Placeholder Background */
     .reflux-placeholder {
       background:
         radial-gradient(circle at 18% 28%, rgba(255, 42, 133, 0.22), transparent 52%),
@@ -98,14 +85,10 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* Title Glow */
     .title-glow {
       text-shadow: 0 0 18px rgba(255, 42, 133, 0.5), 0 0 3px rgba(255, 102, 178, 0.35);
     }
 
-    /* ============================================================
-       SIDE-BY-SIDE COMPACT ANIME LISTS (MAL BOILERPLATE STYLE)
-       ============================================================ */
     .lists-split {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -120,14 +103,12 @@
       }
     }
 
-    /* Tight 4-Column Micro Poster Grid Inside Each Side */
     .poster-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
     }
 
-    /* Small & Sweet Uniform Poster Tile (~85px wide, strict 2:3 ratio) */
     .poster-tile {
       position: relative;
       display: block;
@@ -147,7 +128,6 @@
       z-index: 10;
     }
 
-    /* Hover-Only Title Overlay */
     .poster-overlay {
       position: absolute;
       inset: 0;
@@ -160,18 +140,18 @@
     }
 
     .poster-tile:hover .poster-overlay,
-    .poster-tile:focus-visible .poster-overlay {
+    .poster-tile:focus-visible .poster-overlay,
+    .group:hover .poster-overlay,
+    .group:focus-visible .poster-overlay {
       opacity: 1;
     }
 
-    /* Fallback Art Tile */
     .poster-art-bg {
       background:
         radial-gradient(circle at 50% 25%, rgba(255, 42, 133, 0.26), transparent 68%),
         linear-gradient(180deg, #1a0c1e 0%, #09050c 100%);
     }
 
-    /* 2-line clamp for hover title */
     .line-clamp-2 {
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -179,7 +159,6 @@
       overflow: hidden;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #070509; }
     ::-webkit-scrollbar-thumb { background: #ff2a85; border-radius: 999px; }
@@ -190,23 +169,18 @@
 
   <main class="page-shell space-y-8">
 
-    <!-- ============================================================
-         1. TOP HERO BANNER
-         ============================================================ -->
+    <!-- 1. TOP HERO BANNER -->
     <section aria-label="Hero Banner">
       <div class="hero-banner reflux-placeholder flex items-center justify-center">
-        <!-- Live Hero Banner Image / GIF -->
         <img
           id="hero-banner-img"
-          src="https://ibb.co/YBXZydJw"
+          src=""
           alt="Hero Banner"
           class="hidden absolute inset-0 w-full h-full object-cover object-center"
         />
 
-        <!-- Subtle Vignette -->
         <div class="absolute inset-0 bg-gradient-to-t from-void/75 via-transparent to-void/30 pointer-events-none"></div>
 
-        <!-- Inline SVG Demonic Girlypop Corner Accents -->
         <svg class="absolute top-3 left-3.5 w-5 h-5 text-hotpink drop-shadow-[0_0_6px_rgba(255,42,133,0.9)] pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" />
         </svg>
@@ -214,9 +188,7 @@
           <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" />
         </svg>
 
-        <!-- Placeholder Prompt (hidden once CONFIG.heroBannerUrl is set) -->
         <div id="hero-banner-placeholder" class="relative z-10 text-center px-4 space-y-1.5">
-          <!-- Tiny Inline SVG Devil Wings + Horns -->
           <svg width="54" height="18" viewBox="0 0 68 22" fill="none" class="mx-auto drop-shadow-[0_0_6px_rgba(255,42,133,0.85)]" aria-hidden="true">
             <path d="M22 20 C14 17, 7 10, 4 2 C10 6, 17 10, 24 13 Z" fill="#ff2a85" stroke="#ff66b2" stroke-width="1"/>
             <path d="M46 20 C54 17, 61 10, 64 2 C58 6, 51 10, 44 13 Z" fill="#ff2a85" stroke="#ff66b2" stroke-width="1"/>
@@ -228,11 +200,8 @@
       </div>
     </section>
 
-    <!-- ============================================================
-         2. COMPACT TITLE & INTRO BLOCK
-         ============================================================ -->
+    <!-- 2. COMPACT TITLE & INTRO BLOCK -->
     <section class="flex flex-col items-center text-center space-y-3.5">
-      <!-- Title with Tiny Pink Devil-Heart Accent -->
       <div class="inline-flex items-center gap-2.5">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="drop-shadow-[0_0_6px_rgba(255,42,133,0.9)] shrink-0" aria-hidden="true">
           <path d="M5 6 L8 2 L10 6 Z" fill="#ff2a85"/>
@@ -249,14 +218,12 @@
         </svg>
       </div>
 
-      <!-- Compact Dark Translucent Bio Box -->
       <div class="w-full max-w-[520px] px-5 py-3.5 rounded-xl bg-card/85 backdrop-blur-md border border-hotpink/35 shadow-[0_0_20px_rgba(255,42,133,0.1)]">
         <p id="bio-text" class="text-xs sm:text-sm text-softpink/95 leading-relaxed">
           Late-night anime rot, questionable taste, and zero sleep. Pour a glass and judge my list.
         </p>
       </div>
 
-      <!-- Compact Action & Status Row -->
       <div class="flex flex-wrap items-center justify-center gap-2.5 pt-0.5">
         <a
           id="mal-profile-btn"
@@ -279,11 +246,8 @@
       </div>
     </section>
 
-    <!-- ============================================================
-         3. SIDE-BY-SIDE ANIME LISTS (SMALL & SWEET 4-COL TILES)
-         ============================================================ -->
+    <!-- 3. SIDE-BY-SIDE ANIME LISTS -->
     <section aria-label="Anime Lists" class="lists-split pt-1">
-      <!-- LEFT: Watching This Season -->
       <div class="space-y-3">
         <div class="flex items-center justify-between border-b border-hotpink/30 pb-1.5">
           <h2 class="text-sm font-extrabold tracking-wide text-white uppercase flex items-center gap-1.5">
@@ -292,13 +256,9 @@
           </h2>
           <span id="watching-count" class="font-mono text-[10px] text-blush/90">8</span>
         </div>
-
-        <div id="watching-grid" class="poster-grid">
-          <!-- Populated dynamically via JS -->
-        </div>
+        <div id="watching-grid" class="poster-grid"></div>
       </div>
 
-      <!-- RIGHT: Last Completed Anime -->
       <div class="space-y-3">
         <div class="flex items-center justify-between border-b border-hotpink/30 pb-1.5">
           <h2 class="text-sm font-extrabold tracking-wide text-white uppercase flex items-center gap-1.5">
@@ -307,18 +267,12 @@
           </h2>
           <span id="completed-count" class="font-mono text-[10px] text-blush/90">12</span>
         </div>
-
-        <div id="completed-grid" class="poster-grid">
-          <!-- Populated dynamically via JS -->
-        </div>
+        <div id="completed-grid" class="poster-grid"></div>
       </div>
     </section>
 
-    <!-- ============================================================
-         4. COMPACT 3x3 SHOWCASE
-         ============================================================ -->
+    <!-- 4. COMPACT 3x3 SHOWCASE -->
     <section class="space-y-4 pt-2">
-      <!-- Header + Gothic Sparkle Divider -->
       <div class="flex flex-col items-center text-center space-y-1.5">
         <h2 class="text-sm sm:text-base font-extrabold tracking-wider text-white uppercase title-glow">
           3×3 Favorites
@@ -332,32 +286,24 @@
         </div>
       </div>
 
-      <!-- Glowing 3x3 Frame (max-width: 420px) -->
       <div
         id="grid-3x3-frame"
         class="max-w-[420px] mx-auto p-2.5 rounded-xl bg-card/90 border border-hotpink/45 shadow-[0_10px_28px_rgba(0,0,0,0.75),0_0_20px_rgba(255,42,133,0.16)]"
-      >
-        <!-- Populated dynamically via JS -->
-      </div>
+      ></div>
     </section>
 
-    <!-- ============================================================
-         5. BOTTOM HERO-STYLE GIF BANNER
-         ============================================================ -->
+    <!-- 5. BOTTOM HERO-STYLE GIF BANNER -->
     <section aria-label="Bottom Banner" class="pt-1">
       <div class="bottom-banner reflux-placeholder flex items-center justify-center">
-        <!-- Live Bottom Banner Image / GIF -->
         <img
           id="bottom-banner-img"
-          src="https://tenor.com/view/femme-drunken-goddess-reflux-endless-gif-5456763713847553411"
+          src=""
           alt="Bottom Banner"
           class="hidden absolute inset-0 w-full h-full object-cover object-center"
         />
 
-        <!-- Subtle Vignette -->
         <div class="absolute inset-0 bg-gradient-to-t from-void/75 via-transparent to-void/30 pointer-events-none"></div>
 
-        <!-- Corner Gothic Sparkles -->
         <svg class="absolute bottom-3 left-3.5 w-5 h-5 text-blush drop-shadow-[0_0_6px_rgba(255,102,178,0.9)] pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" />
         </svg>
@@ -365,7 +311,6 @@
           <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" />
         </svg>
 
-        <!-- Placeholder Prompt (hidden once CONFIG.bottomGifUrl is set) -->
         <div id="bottom-banner-placeholder" class="relative z-10 text-center px-4 space-y-1.5">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="mx-auto drop-shadow-[0_0_6px_rgba(255,42,133,0.9)]" aria-hidden="true">
             <path d="M12 21 C12 21 3.5 14.8 3.5 9.2 C3.5 6.4 5.7 4.5 8.2 4.5 C9.9 4.5 11.2 5.4 12 6.8 C12.8 5.4 14.1 4.5 15.8 4.5 C18.3 4.5 20.5 6.4 20.5 9.2 C20.5 14.8 12 21 12 21Z" fill="#ff2a85" stroke="#ff66b2" stroke-width="1"/>
@@ -377,9 +322,7 @@
       </div>
     </section>
 
-    <!-- ============================================================
-         6. MINIMAL FOOTER
-         ============================================================ -->
+    <!-- 6. MINIMAL FOOTER -->
     <footer class="pt-1 text-center">
       <p id="footer-text" class="font-mono text-[10px] text-softpink/45 tracking-wider">
         GodBrandxDD • auto-synced via GitHub Actions
@@ -388,37 +331,36 @@
 
   </main>
 
-  <!-- ============================================================
-       CONFIG & MAL AUTO-SYNC SCRIPT
-       ============================================================ -->
   <script>
     /**
      * ============================================================
-     * EASY CONFIGURATION — EDIT YOUR TEXT & IMAGE LINKS HERE
-     * Leave any URL empty ("") to keep the stylized placeholder.
+     * EASY CONFIGURATION — EDIT YOUR TEXT & DIRECT IMAGE LINKS HERE
      * ============================================================
      */
     const CONFIG = {
       malUsername: "GodBrandxDD",
       title: "GODBRAND // AFTER HOURS",
       bio: "Late-night anime rot, questionable taste, and zero sleep. Pour a glass and judge my list.",
-      heroBannerUrl: "",      // Direct URL (.gif / .png / .jpg) for top hero banner
-      bottomGifUrl: "",       // Direct URL (.gif / .png / .jpg) for bottom banner
-      grid3x3ImageUrl: "",    // Direct URL to a single 1:1 3x3 image (overrides grid3x3Items)
-      grid3x3Items: [         // Optional: 9 clickable 3x3 tiles if not using a single image
-        { title: "Monogatari Series", image: "", url: "https://myanimelist.net/anime/5081" },
-        { title: "Chainsaw Man", image: "", url: "https://myanimelist.net/anime/44511" },
-        { title: "Nana", image: "", url: "https://myanimelist.net/anime/877" },
-        { title: "Bocchi the Rock!", image: "", url: "https://myanimelist.net/anime/47917" },
-        { title: "Cyberpunk: Edgerunners", image: "", url: "https://myanimelist.net/anime/42310" },
-        { title: "Call of the Night", image: "", url: "https://myanimelist.net/anime/50346" },
-        { title: "Kaguya-sama", image: "", url: "https://myanimelist.net/anime/37999" },
-        { title: "Dandadan", image: "", url: "https://myanimelist.net/anime/57334" },
-        { title: "Frieren", image: "", url: "https://myanimelist.net/anime/52991" },
+
+      // Paste the DIRECT image/GIF URLs (right-click -> Copy image address)
+      // OR save them in your repo as "./assets/hero.jpg" and "./assets/bottom.gif"
+      heroBannerUrl: "./assets/hero.jpg",
+      bottomGifUrl: "./assets/bottom.gif",
+
+      grid3x3ImageUrl: "", // Leave empty to use the 9 clickable tiles below
+      grid3x3Items: [
+        { malId: 31646, title: "March Comes in Like a Lion", image: "", url: "https://myanimelist.net/anime/31646" },
+        { malId: 42938, title: "Fruits Basket: The Final", image: "", url: "https://myanimelist.net/anime/42938" },
+        { malId: 14813, title: "Oregairu", image: "", url: "https://myanimelist.net/anime/14813" },
+        { malId: 2001,  title: "Gurren Lagann", image: "", url: "https://myanimelist.net/anime/2001" },
+        { malId: 17074, title: "Monogatari Series: Second Season", image: "", url: "https://myanimelist.net/anime/17074" },
+        { malId: 37450, title: "Rascal Does Not Dream of Bunny Girl Senpai", image: "", url: "https://myanimelist.net/anime/37450" },
+        { malId: 38524, title: "Attack on Titan Season 3 Part 2", image: "", url: "https://myanimelist.net/anime/38524" },
+        { malId: 9253,  title: "Steins;Gate", image: "", url: "https://myanimelist.net/anime/9253" },
+        { malId: 21,    title: "One Piece", image: "", url: "https://myanimelist.net/anime/21" },
       ],
     };
 
-    // Preview-mode placeholders (8 watching, 12 completed) shown before mal-data.json exists
     const PREVIEW_WATCHING = [
       { title: "Frieren: Beyond Journey's End S2", watched: 8, total: 12, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
       { title: "Sakamoto Days", watched: 9, total: 12, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
@@ -445,9 +387,99 @@
       { title: "Train to the End of the World", score: 9, image: "", url: "https://myanimelist.net/profile/GodBrandxDD" },
     ];
 
-    /**
-     * Applies CONFIG text, profile links, top/bottom banners, and 3x3 showcase.
-     */
+    function mountBanner(imgId, placeholderId, url) {
+      if (!url) return;
+      const img = document.getElementById(imgId);
+      const placeholder = document.getElementById(placeholderId);
+      img.onload = () => {
+        img.classList.remove("hidden");
+        placeholder.classList.add("hidden");
+      };
+      img.onerror = () => {
+        img.classList.add("hidden");
+        placeholder.classList.remove("hidden");
+      };
+      img.src = url;
+    }
+
+    function render3x3() {
+      const frame = document.getElementById("grid-3x3-frame");
+      if (CONFIG.grid3x3ImageUrl) {
+        frame.innerHTML = `
+          <div class="aspect-square w-full rounded-lg overflow-hidden border border-hotpink/30">
+            <img src="${CONFIG.grid3x3ImageUrl}" alt="3x3 Favorites" class="w-full h-full object-cover" />
+          </div>
+        `;
+        return;
+      }
+
+      const items = CONFIG.grid3x3Items.slice(0, 9);
+      frame.innerHTML = `
+        <div class="grid grid-cols-3 gap-2">
+          ${items.map((item, idx) => {
+            const label = item.title || `Slot 0${idx + 1}`;
+            const href = item.url || `https://myanimelist.net/profile/${CONFIG.malUsername}`;
+            return `
+              <a href="${href}" target="_blank" rel="noopener noreferrer" title="${label}"
+                 id="tile-3x3-${idx}"
+                 class="aspect-square rounded-md overflow-hidden border border-hotpink/30 poster-art-bg relative group flex flex-col items-center justify-center text-center hover:border-hotpink hover:shadow-[0_0_12px_rgba(255,42,133,0.45)] transition-all">
+                ${item.image
+                  ? `<img src="${item.image}" alt="${label}" loading="lazy" class="w-full h-full object-cover" />
+                     <div class="poster-overlay">
+                       <span class="text-[10px] font-semibold text-white leading-tight line-clamp-2">${label}</span>
+                     </div>`
+                  : `<span class="text-hotpink text-xs mb-1">✦</span>
+                     <span class="font-mono text-[10px] text-softpink/85 leading-tight line-clamp-2 px-1.5">${label}</span>`
+                }
+              </a>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    // Automatically fetches official MAL cover art for the 3x3 via Jikan API (cached in localStorage)
+    async function hydrate3x3Posters() {
+      if (CONFIG.grid3x3ImageUrl) return;
+      const cacheKey = "godbrand_3x3_cache_v1";
+      const cache = JSON.parse(localStorage.getItem(cacheKey) || "{}");
+
+      for (let i = 0; i < CONFIG.grid3x3Items.length; i++) {
+        const item = CONFIG.grid3x3Items[i];
+        if (item.image || !item.malId) continue;
+
+        let imgUrl = cache[item.malId];
+        if (!imgUrl) {
+          try {
+            const res = await fetch(`https://api.jikan.moe/v4/anime/${item.malId}`);
+            if (res.ok) {
+              const json = await res.json();
+              imgUrl = json?.data?.images?.jpg?.large_image_url || json?.data?.images?.jpg?.image_url || "";
+              if (imgUrl) {
+                cache[item.malId] = imgUrl;
+                localStorage.setItem(cacheKey, JSON.stringify(cache));
+              }
+            }
+          } catch (_) {}
+          // Respect Jikan's 3 requests/sec rate limit
+          await new Promise((r) => setTimeout(r, 420));
+        }
+
+        if (imgUrl) {
+          item.image = imgUrl;
+          const tile = document.getElementById(`tile-3x3-${i}`);
+          if (tile) {
+            tile.innerHTML = `
+              <img src="${imgUrl}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover" />
+              <div class="poster-overlay">
+                <span class="text-[10px] font-semibold text-white leading-tight line-clamp-2">${item.title}</span>
+              </div>
+            `;
+          }
+        }
+      }
+    }
+
     function applyConfig() {
       document.title = CONFIG.title;
       document.getElementById("page-title").textContent = CONFIG.title;
@@ -456,64 +488,11 @@
       document.getElementById("mal-profile-btn").href = `https://myanimelist.net/profile/${CONFIG.malUsername}`;
       document.getElementById("footer-text").textContent = `${CONFIG.malUsername} • auto-synced via GitHub Actions`;
 
-      // Top Hero Banner
-      if (CONFIG.heroBannerUrl) {
-        const img = document.getElementById("hero-banner-img");
-        img.src = CONFIG.heroBannerUrl;
-        img.classList.remove("hidden");
-        document.getElementById("hero-banner-placeholder").classList.add("hidden");
-      }
-
-      // Bottom Hero-Style Banner
-      if (CONFIG.bottomGifUrl) {
-        const img = document.getElementById("bottom-banner-img");
-        img.src = CONFIG.bottomGifUrl;
-        img.classList.remove("hidden");
-        document.getElementById("bottom-banner-placeholder").classList.add("hidden");
-      }
-
-      // 3x3 Showcase
-      const frame = document.getElementById("grid-3x3-frame");
-      if (CONFIG.grid3x3ImageUrl) {
-        frame.innerHTML = `
-          <div class="aspect-square w-full rounded-lg overflow-hidden border border-hotpink/30">
-            <img src="${CONFIG.grid3x3ImageUrl}" alt="3x3 Favorites" class="w-full h-full object-cover" />
-          </div>
-        `;
-      } else {
-        const items = CONFIG.grid3x3Items.slice(0, 9);
-        frame.innerHTML = `
-          <div class="grid grid-cols-3 gap-2">
-            ${items.map((item, idx) => {
-              const label = item.title || `Slot 0${idx + 1}`;
-              const href = item.url || `https://myanimelist.net/profile/${CONFIG.malUsername}`;
-              if (item.image) {
-                return `
-                  <a href="${href}" target="_blank" rel="noopener noreferrer" title="${label}"
-                     class="aspect-square rounded-md overflow-hidden border border-hotpink/30 relative group block hover:border-hotpink transition-colors">
-                    <img src="${item.image}" alt="${label}" loading="lazy" class="w-full h-full object-cover" />
-                    <div class="poster-overlay">
-                      <span class="text-[10px] font-semibold text-white leading-tight line-clamp-2">${label}</span>
-                    </div>
-                  </a>
-                `;
-              }
-              return `
-                <a href="${href}" target="_blank" rel="noopener noreferrer" title="${label}"
-                   class="aspect-square rounded-md border border-hotpink/25 poster-art-bg flex flex-col items-center justify-center p-2 text-center hover:border-hotpink hover:shadow-[0_0_12px_rgba(255,42,133,0.35)] transition-all">
-                  <span class="text-hotpink text-xs mb-1">✦</span>
-                  <span class="font-mono text-[10px] text-softpink/85 leading-tight line-clamp-2">${label}</span>
-                </a>
-              `;
-            }).join("")}
-          </div>
-        `;
-      }
+      mountBanner("hero-banner-img", "hero-banner-placeholder", CONFIG.heroBannerUrl);
+      mountBanner("bottom-banner-img", "bottom-banner-placeholder", CONFIG.bottomGifUrl);
+      render3x3();
     }
 
-    /**
-     * Renders a single compact poster tile with corner badge & hover-only title.
-     */
     function createPosterTile(anime, cornerBadge, fallbackCode) {
       const media = anime.image
         ? `<img
@@ -533,35 +512,20 @@
           </div>`;
 
       return `
-        <a
-          href="${anime.url || 'https://myanimelist.net/'}"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="${anime.title}"
-          class="poster-tile"
-        >
+        <a href="${anime.url || 'https://myanimelist.net/'}" target="_blank" rel="noopener noreferrer" title="${anime.title}" class="poster-tile">
           ${media}
-
-          <!-- Tiny Corner Badge -->
           ${cornerBadge ? `
             <span class="absolute top-1 right-1 px-1 py-0.5 rounded bg-void/85 border border-hotpink/50 font-mono text-[8px] font-bold text-softpink leading-none backdrop-blur-sm">
               ${cornerBadge}
             </span>
           ` : ""}
-
-          <!-- Hover-Only Dark-Pink Title Overlay -->
           <div class="poster-overlay">
-            <span class="text-[10px] font-semibold text-white leading-tight line-clamp-2">
-              ${anime.title}
-            </span>
+            <span class="text-[10px] font-semibold text-white leading-tight line-clamp-2">${anime.title}</span>
           </div>
         </a>
       `;
     }
 
-    /**
-     * Populates both Watching and Last Completed side-by-side grids.
-     */
     function renderLists(watching, completed) {
       const watchingEl = document.getElementById("watching-grid");
       const completedEl = document.getElementById("completed-grid");
@@ -571,24 +535,14 @@
       document.getElementById("completed-count").textContent = `${last12.length}`;
 
       watchingEl.innerHTML = watching
-        .map((anime, idx) => {
-          const badge = anime.watched ? `EP ${anime.watched}` : "WATCH";
-          return createPosterTile(anime, badge, `W${String(idx + 1).padStart(2, "0")}`);
-        })
+        .map((anime, idx) => createPosterTile(anime, anime.watched ? `EP ${anime.watched}` : "WATCH", `W${String(idx + 1).padStart(2, "0")}`))
         .join("");
 
       completedEl.innerHTML = last12
-        .map((anime, idx) => {
-          const badge = anime.score ? `★ ${anime.score}` : "DONE";
-          return createPosterTile(anime, badge, `C${String(idx + 1).padStart(2, "0")}`);
-        })
+        .map((anime, idx) => createPosterTile(anime, anime.score ? `★ ${anime.score}` : "DONE", `C${String(idx + 1).padStart(2, "0")}`))
         .join("");
     }
 
-    /**
-     * Fetches ./mal-data.json generated by GitHub Actions.
-     * Falls back cleanly to preview placeholders if not yet available.
-     */
     async function loadMalData() {
       const badge = document.getElementById("sync-status-badge");
       const badgeText = document.getElementById("sync-status-text");
@@ -617,6 +571,7 @@
     window.addEventListener("DOMContentLoaded", () => {
       applyConfig();
       loadMalData();
+      hydrate3x3Posters();
     });
   </script>
 </body>
