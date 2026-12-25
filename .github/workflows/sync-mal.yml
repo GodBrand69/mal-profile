@@ -50,17 +50,16 @@ jobs:
               return url.replace(/\/r\/\d+x\d+\//, "/");
             }
 
-            // Auto-detect MM-DD-YY vs DD-MM-YY across MAL date strings
             function detectDayFirst(items, field) {
               for (const item of items) {
                 const s = (item[field] || "").trim();
                 const m = s.match(/^(\d{2})-(\d{2})-(\d{2})$/);
                 if (!m) continue;
                 const a = Number(m[1]), b = Number(m[2]);
-                if (a > 12) return true;  // DD-MM-YY
-                if (b > 12) return false; // MM-DD-YY
+                if (a > 12) return true;
+                if (b > 12) return false;
               }
-              return false; // MAL default is MM-DD-YY
+              return false;
             }
 
             function parseMalDate(str, dayFirst = false) {
@@ -83,7 +82,6 @@ jobs:
             }
 
             async function fetchPoster(malId) {
-              // Primary: Jikan API
               for (let attempt = 0; attempt < 2; attempt++) {
                 try {
                   const jikan = await fetchJson(`https://api.jikan.moe/v4/anime/${malId}`);
@@ -95,7 +93,6 @@ jobs:
                 } catch (_) {}
                 await sleep(1000);
               }
-              // Fallback: scrape og:image directly from MAL anime page
               try {
                 const res = await fetch(`https://myanimelist.net/anime/${malId}`, {
                   headers: { "User-Agent": "Mozilla/5.0" }
@@ -110,11 +107,9 @@ jobs:
             }
 
             (async () => {
-              // 1. WATCHING THIS SEASON
-              // Current season window (e.g. Oct-Dec for Fall) + active 2-cour shows from previous season
               const now = new Date();
               const year = now.getFullYear();
-              const seasonStartMonth = Math.floor(now.getMonth() / 3) * 3; // 0, 3, 6, 9
+              const seasonStartMonth = Math.floor(now.getMonth() / 3) * 3;
               const currentSeasonStart = new Date(year, seasonStartMonth, 1).getTime() - 15 * 86400000;
               const prevSeasonStart = new Date(year, seasonStartMonth - 3, 1).getTime() - 15 * 86400000;
 
@@ -140,7 +135,6 @@ jobs:
                   score: a.score || 0,
                 }));
 
-              // 2. LAST 12 COMPLETED (order=2 sorts by MAL Finish Date descending)
               const completedRaw = await fetchJson(
                 `https://myanimelist.net/animelist/${user}/load.json?status=2&order=2&offset=0`
               );
@@ -162,7 +156,6 @@ jobs:
                 .slice(0, 12)
                 .map(({ finishTs, ...rest }) => rest);
 
-              // 3. 3x3 FAVORITES POSTERS
               const favorites3x3 = [];
               for (const fav of FAVORITES_3X3) {
                 const image = await fetchPoster(fav.malId);
@@ -189,17 +182,6 @@ jobs:
             })();
           '
 
-      - name: Set up Python & Playwright
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Screenshot full website for MAL Profile
-        run: |
-          pip install playwright
-          playwright install chromium
-          python screenshot.py
-
       - name: Set up Python & Pillow
         uses: actions/setup-python@v5
         with:
@@ -214,6 +196,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add mal-data.json mal-bbcode.txt assets/3x3.png assets/tiles/ assets/footerimg.gif
+          git add mal-data.json mal-bbcode.txt assets/3x3.png assets/tiles/ assets/footerimg.gif assets/header_*.png
           git diff --staged --quiet || git commit -m "chore: auto-sync MAL data & clickable BBCode"
           git push
