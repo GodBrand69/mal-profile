@@ -176,7 +176,7 @@
           id="hero-banner-img"
           src=""
           alt="Hero Banner"
-          class="hidden absolute inset-0 w-full h-full object-cover object-center"
+          class="hidden absolute inset-0 w-full h-full object-cover" style="object-position: center 45%;"
         />
 
         <div class="absolute inset-0 bg-gradient-to-t from-void/75 via-transparent to-void/30 pointer-events-none"></div>
@@ -299,7 +299,7 @@
           id="bottom-banner-img"
           src=""
           alt="Bottom Banner"
-          class="hidden absolute inset-0 w-full h-full object-cover object-center"
+          class="hidden absolute inset-0 w-full h-full object-cover" style="object-position: center 50%;"
         />
 
         <div class="absolute inset-0 bg-gradient-to-t from-void/75 via-transparent to-void/30 pointer-events-none"></div>
@@ -344,8 +344,8 @@
 
       // Paste the DIRECT image/GIF URLs (right-click -> Copy image address)
       // OR save them in your repo as "./assets/hero.jpg" and "./assets/bottom.gif"
-      heroBannerUrl: "./assets/hero.jpg",
-      bottomGifUrl: "./assets/bottom.gif",
+      heroBannerUrl: "./assets/heroimage.png",
+      bottomGifUrl: "./assets/footerimg.webp",
 
       grid3x3ImageUrl: "", // Leave empty to use the 9 clickable tiles below
       grid3x3Items: [
@@ -415,14 +415,14 @@
 
       const items = CONFIG.grid3x3Items.slice(0, 9);
       frame.innerHTML = `
-        <div class="grid grid-cols-3 gap-2">
+        <div class="grid grid-cols-3 gap-2 sm:gap-2.5">
           ${items.map((item, idx) => {
             const label = item.title || `Slot 0${idx + 1}`;
             const href = item.url || `https://myanimelist.net/profile/${CONFIG.malUsername}`;
             return `
               <a href="${href}" target="_blank" rel="noopener noreferrer" title="${label}"
                  id="tile-3x3-${idx}"
-                 class="aspect-square rounded-md overflow-hidden border border-hotpink/30 poster-art-bg relative group flex flex-col items-center justify-center text-center hover:border-hotpink hover:shadow-[0_0_12px_rgba(255,42,133,0.45)] transition-all">
+                 class="aspect-[2/3] rounded-md overflow-hidden border border-hotpink/30 poster-art-bg relative group flex flex-col items-center justify-center text-center hover:border-hotpink hover:shadow-[0_0_12px_rgba(255,42,133,0.45)] transition-all">
                 ${item.image
                   ? `<img src="${item.image}" alt="${label}" loading="lazy" class="w-full h-full object-cover" />
                      <div class="poster-overlay">
@@ -470,7 +470,7 @@
           const tile = document.getElementById(`tile-3x3-${i}`);
           if (tile) {
             tile.innerHTML = `
-              <img src="${imgUrl}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover" />
+              <img src="${imgUrl}" alt="${item.title}" loading="lazy" class="w-full h-full object-cover" onerror="this.remove();" />
               <div class="poster-overlay">
                 <span class="text-[10px] font-semibold text-white leading-tight line-clamp-2">${item.title}</span>
               </div>
@@ -534,9 +534,9 @@
       document.getElementById("watching-count").textContent = `${watching.length}`;
       document.getElementById("completed-count").textContent = `${last12.length}`;
 
-      watchingEl.innerHTML = watching
-        .map((anime, idx) => createPosterTile(anime, anime.watched ? `EP ${anime.watched}` : "WATCH", `W${String(idx + 1).padStart(2, "0")}`))
-        .join("");
+      watchingEl.innerHTML = watching.length
+        ? watching.map((anime, idx) => createPosterTile(anime, anime.watched ? `EP ${anime.watched}` : "WATCH", `W${String(idx + 1).padStart(2, "0")}`)).join("")
+        : `<p class="col-span-full rounded-lg border border-hotpink/20 bg-card/60 px-3 py-4 text-center font-mono text-[10px] leading-relaxed text-softpink/65">No shows from your MAL list are airing this season.</p>`;
 
       completedEl.innerHTML = last12
         .map((anime, idx) => createPosterTile(anime, anime.score ? `★ ${anime.score}` : "DONE", `C${String(idx + 1).padStart(2, "0")}`))
@@ -553,8 +553,9 @@
         if (!res.ok) throw new Error("mal-data.json not found");
         const data = await res.json();
 
-        const watching = Array.isArray(data.watching) && data.watching.length ? data.watching : PREVIEW_WATCHING;
-        const completed = Array.isArray(data.completed) && data.completed.length ? data.completed : PREVIEW_COMPLETED;
+        // An empty seasonal result is valid; never replace it with unrelated preview entries.
+        const watching = Array.isArray(data.watching) ? data.watching : PREVIEW_WATCHING;
+        const completed = Array.isArray(data.completed) ? data.completed : PREVIEW_COMPLETED;
 
         renderLists(watching, completed);
 
@@ -563,8 +564,9 @@
         badge.classList.replace("text-blush", "text-hotpink");
         dot.classList.replace("bg-blush", "bg-hotpink");
       } catch (err) {
-        renderLists(PREVIEW_WATCHING, PREVIEW_COMPLETED);
-        badgeText.textContent = "PREVIEW MODE";
+        // If sync fails, don't mislabel the full MAL Watching list as seasonal.
+        renderLists([], PREVIEW_COMPLETED);
+        badgeText.textContent = "SEASON SYNC UNAVAILABLE";
       }
     }
 
