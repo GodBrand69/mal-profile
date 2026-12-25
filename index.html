@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GODBRAND // AFTER HOURS</title>
+  <title>GODBRAND</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -66,7 +66,51 @@
     }
 
     .title-glow {
-      text-shadow: 0 0 18px rgba(255, 42, 133, 0.5), 0 0 3px rgba(255, 102, 178, 0.35);
+      text-shadow: 0 0 18px rgba(255, 42, 133, 0.55), 0 0 4px rgba(255, 102, 178, 0.4);
+    }
+
+    /* ============================================================
+       RAW HTML + CSS DEMON HORNS (NO SVG)
+       ============================================================ */
+    .horned-title {
+      position: relative;
+      display: inline-block;
+      padding-top: 22px;
+    }
+
+    .demon-horns {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 132px;
+      height: 28px;
+      pointer-events: none;
+    }
+
+    .horn {
+      position: absolute;
+      top: 2px;
+      width: 34px;
+      height: 26px;
+      background: transparent;
+      filter: drop-shadow(0 0 7px rgba(255, 42, 133, 0.85));
+    }
+
+    .horn-left {
+      left: 10px;
+      border-bottom: 9px solid #ff2a85;
+      border-left: 7px solid #ff66b2;
+      border-bottom-left-radius: 100% 95%;
+      transform: rotate(16deg) skewX(-12deg);
+    }
+
+    .horn-right {
+      right: 10px;
+      border-bottom: 9px solid #ff2a85;
+      border-right: 7px solid #ff66b2;
+      border-bottom-right-radius: 100% 95%;
+      transform: rotate(-16deg) skewX(12deg);
     }
 
     .lists-split {
@@ -106,6 +150,19 @@
       border-color: #ff2a85;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.8), 0 0 14px rgba(255, 42, 133, 0.55);
       z-index: 10;
+    }
+
+    /* 3x3 Poster Fitting: focus upper-center so faces/heads aren't cropped */
+    .tile-3x3-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+      transition: transform 0.25s ease;
+    }
+
+    .group:hover .tile-3x3-img {
+      transform: scale(1.06);
     }
 
     .poster-overlay {
@@ -149,36 +206,26 @@
 
   <main class="page-shell space-y-8">
 
-    <!-- 1. TOP HERO BANNER (UNCROPPED) -->
+    <!-- 1. TOP HERO BANNER -->
     <section aria-label="Hero Banner">
       <div class="hero-banner">
         <img id="hero-banner-img" src="./assets/heroimage.png" alt="Hero Banner" />
         <div class="absolute inset-0 bg-gradient-to-t from-void/45 via-transparent to-void/15 pointer-events-none"></div>
-        <svg class="absolute top-3 left-3.5 w-5 h-5 text-hotpink drop-shadow-[0_0_6px_rgba(255,42,133,0.9)] pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" />
-        </svg>
-        <svg class="absolute top-3 right-3.5 w-5 h-5 text-blush drop-shadow-[0_0_6px_rgba(255,102,178,0.9)] pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" />
-        </svg>
       </div>
     </section>
 
-    <!-- 2. COMPACT TITLE & INTRO BLOCK -->
+    <!-- 2. HORNED TITLE & INTRO BLOCK -->
     <section class="flex flex-col items-center text-center space-y-3.5">
-      <div class="inline-flex items-center gap-2.5">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="drop-shadow-[0_0_6px_rgba(255,42,133,0.9)] shrink-0" aria-hidden="true">
-          <path d="M5 6 L8 2 L10 6 Z" fill="#ff2a85"/>
-          <path d="M19 6 L16 2 L14 6 Z" fill="#ff2a85"/>
-          <path d="M12 21 C12 21 3.5 14.8 3.5 9.2 C3.5 6.4 5.7 4.5 8.2 4.5 C9.9 4.5 11.2 5.4 12 6.8 C12.8 5.4 14.1 4.5 15.8 4.5 C18.3 4.5 20.5 6.4 20.5 9.2 C20.5 14.8 12 21 12 21Z" fill="#ff2a85" stroke="#ff66b2" stroke-width="1"/>
-        </svg>
-        <h1 id="page-title" class="text-2xl sm:text-3xl font-black tracking-tight text-white title-glow uppercase">
-          GODBRAND // AFTER HOURS
+      <div class="horned-title">
+        <!-- Raw HTML + CSS Demon Horns -->
+        <div class="demon-horns" aria-hidden="true">
+          <span class="horn horn-left"></span>
+          <span class="horn horn-right"></span>
+        </div>
+
+        <h1 id="page-title" class="text-3xl sm:text-4xl font-black tracking-widest text-white title-glow uppercase">
+          GODBRAND
         </h1>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="drop-shadow-[0_0_6px_rgba(255,42,133,0.9)] shrink-0" aria-hidden="true">
-          <path d="M5 6 L8 2 L10 6 Z" fill="#ff2a85"/>
-          <path d="M19 6 L16 2 L14 6 Z" fill="#ff2a85"/>
-          <path d="M12 21 C12 21 3.5 14.8 3.5 9.2 C3.5 6.4 5.7 4.5 8.2 4.5 C9.9 4.5 11.2 5.4 12 6.8 C12.8 5.4 14.1 4.5 15.8 4.5 C18.3 4.5 20.5 6.4 20.5 9.2 C20.5 14.8 12 21 12 21Z" fill="#ff2a85" stroke="#ff66b2" stroke-width="1"/>
-        </svg>
       </div>
 
       <div class="w-full max-w-[520px] px-5 py-3.5 rounded-xl bg-card/85 backdrop-blur-md border border-hotpink/35 shadow-[0_0_20px_rgba(255,42,133,0.1)]">
@@ -242,37 +289,45 @@
         </h2>
         <div class="flex items-center justify-center gap-2.5 w-44" aria-hidden="true">
           <span class="h-px flex-1 bg-gradient-to-r from-transparent to-hotpink/75"></span>
-          <svg class="w-3.5 h-3.5 text-hotpink drop-shadow-[0_0_6px_rgba(255,42,133,0.9)]" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" />
-          </svg>
+          <span class="text-hotpink text-xs">✦</span>
           <span class="h-px flex-1 bg-gradient-to-l from-transparent to-hotpink/75"></span>
         </div>
       </div>
 
       <div
         id="grid-3x3-frame"
-        class="max-w-[420px] mx-auto p-2.5 rounded-xl bg-card/90 border border-hotpink/45 shadow-[0_10px_28px_rgba(0,0,0,0.75),0_0_20px_rgba(255,42,133,0.16)]"
+        class="max-w-[440px] mx-auto p-2.5 rounded-xl bg-card/90 border border-hotpink/45 shadow-[0_10px_28px_rgba(0,0,0,0.75),0_0_20px_rgba(255,42,133,0.16)]"
       ></div>
     </section>
 
-    <!-- 5. BOTTOM BANNER (UNCROPPED) -->
+    <!-- 5. BOTTOM BANNER -->
     <section aria-label="Bottom Banner" class="pt-1">
       <div class="bottom-banner">
         <img id="bottom-banner-img" src="./assets/footerimg.webp" alt="Bottom Banner" />
         <div class="absolute inset-0 bg-gradient-to-t from-void/45 via-transparent to-void/15 pointer-events-none"></div>
-        <svg class="absolute bottom-3 left-3.5 w-5 h-5 text-blush drop-shadow-[0_0_6px_rgba(255,102,178,0.9)] pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" />
-        </svg>
-        <svg class="absolute bottom-3 right-3.5 w-5 h-5 text-hotpink drop-shadow-[0_0_6px_rgba(255,42,133,0.9)] pointer-events-none" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 1 L14.5 9.5 L23 12 L14.5 14.5 L12 23 L9.5 14.5 L1 12 L9.5 9.5 Z" />
-        </svg>
       </div>
     </section>
 
-    <!-- 6. MINIMAL FOOTER -->
-    <footer class="pt-1 text-center">
+    <!-- 6. UPGRADED FOOTER -->
+    <footer class="pt-3 pb-2 flex flex-col items-center text-center space-y-2.5">
+      <div class="flex items-center justify-center gap-3 w-full max-w-[320px]" aria-hidden="true">
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent via-hotpink/40 to-hotpink/70"></span>
+        <span class="text-hotpink text-[10px]">✦</span>
+        <span class="h-px flex-1 bg-gradient-to-l from-transparent via-hotpink/40 to-hotpink/70"></span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 font-mono text-[11px] text-softpink/75">
+        <a href="https://myanimelist.net/profile/GodBrandxDD" target="_blank" rel="noopener noreferrer" class="hover:text-hotpink transition-colors">
+          MyAnimeList ↗
+        </a>
+        <span class="text-hotpink/40">•</span>
+        <a href="https://github.com/GodBrand69" target="_blank" rel="noopener noreferrer" class="hover:text-hotpink transition-colors">
+          GitHub ↗
+        </a>
+      </div>
+
       <p id="footer-text" class="font-mono text-[10px] text-softpink/45 tracking-wider">
-        GodBrandxDD • auto-synced via GitHub Actions
+        GODBRAND • auto-synced via GitHub Actions
       </p>
     </footer>
 
@@ -281,7 +336,7 @@
   <script>
     const CONFIG = {
       malUsername: "GodBrandxDD",
-      title: "GODBRAND // AFTER HOURS",
+      title: "GODBRAND",
       bio: "Late-night anime rot, questionable taste, and zero sleep. Pour a glass and judge my list.",
       grid3x3Items: [
         { malId: 31646, title: "March Comes in Like a Lion", image: "", url: "https://myanimelist.net/anime/31646" },
@@ -307,7 +362,7 @@
               <a href="${href}" target="_blank" rel="noopener noreferrer" title="${label}"
                  class="aspect-square rounded-md overflow-hidden border border-hotpink/30 poster-art-bg relative group flex flex-col items-center justify-center text-center hover:border-hotpink hover:shadow-[0_0_12px_rgba(255,42,133,0.45)] transition-all">
                 ${item.image
-                  ? `<img src="${item.image}" alt="${label}" referrerpolicy="no-referrer" loading="lazy" class="w-full h-full object-cover" />
+                  ? `<img src="${item.image}" alt="${label}" referrerpolicy="no-referrer" loading="lazy" class="tile-3x3-img" />
                      <div class="poster-overlay">
                        <span class="text-[10px] font-semibold text-white leading-tight line-clamp-2">${label}</span>
                      </div>`
@@ -328,7 +383,7 @@
             alt="${anime.title}"
             referrerpolicy="no-referrer"
             loading="lazy"
-            class="w-full h-full object-cover"
+            class="w-full h-full object-cover object-top"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
           <div style="display:none;" class="absolute inset-0 poster-art-bg flex-col items-center justify-center p-1.5 text-center">
@@ -389,6 +444,16 @@
         badge.classList.replace("border-blush/35", "border-hotpink/70");
         badge.classList.replace("text-blush", "text-hotpink");
         dot.classList.replace("bg-blush", "bg-hotpink");
+
+        if (data.updatedAt) {
+          const syncedDate = new Date(data.updatedAt).toLocaleString(undefined, {
+            month: "short",
+            day: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+          document.getElementById("footer-text").textContent = `GODBRAND • last synced ${syncedDate}`;
+        }
       } catch (err) {
         render3x3(CONFIG.grid3x3Items);
         badgeText.textContent = "SYNC PENDING";
@@ -401,7 +466,6 @@
       document.getElementById("bio-text").textContent = CONFIG.bio;
       document.getElementById("mal-btn-label").textContent = `MAL: ${CONFIG.malUsername}`;
       document.getElementById("mal-profile-btn").href = `https://myanimelist.net/profile/${CONFIG.malUsername}`;
-      document.getElementById("footer-text").textContent = `${CONFIG.malUsername} • auto-synced via GitHub Actions`;
       loadMalData();
     });
   </script>
