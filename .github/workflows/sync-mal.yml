@@ -16,7 +16,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch seasonal watching and last 12 completed
+      - name: Fetch seasonal watching and 12 most recently completed
         env:
           MAL_USER: "GodBrandxDD"
         run: |
@@ -25,15 +25,32 @@ jobs:
           const user = process.env.MAL_USER;
           const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-          async function fetchJson(url) {
-            const response = await fetch(url, {
-              headers: {
-                "User-Agent": "Mozilla/5.0 (compatible; GodBrandMALSync/1.0)",
-                "Accept": "application/json"
+          async function fetchJson(url, label, attempts = 4) {
+            let lastError;
+            for (let attempt = 1; attempt <= attempts; attempt++) {
+              try {
+                const response = await fetch(url, {
+                  headers: {
+                    "User-Agent": "Mozilla/5.0 (compatible; GodBrandMALSync/1.1)",
+                    "Accept": "application/json"
+                  },
+                  signal: AbortSignal.timeout(30000)
+                });
+
+                if (response.status === 429 || response.status >= 500) {
+                  throw new Error(`${label}: HTTP ${response.status}`);
+                }
+                if (!response.ok) {
+                  throw new Error(`${label}: HTTP ${response.status}`);
+                }
+                return await response.json();
+              } catch (error) {
+                lastError = error;
+                console.warn(`${label} attempt ${attempt}/${attempts} failed: ${error.message}`);
+                if (attempt < attempts) await sleep(1500 * attempt);
               }
-            });
-            if (!response.ok) throw new Error(`Request failed (${response.status}): ${url}`);
-            return response.json();
+            }
+            throw lastError;
           }
 
           function getMalId(anime) {
@@ -46,17 +63,28 @@ jobs:
             let page = 1;
             let hasNext = true;
 
-            // Jikan's /seasons/now endpoint contains shows airing in the current anime season.
+            // Fetch pages sequentially. Jikan is rate-limited; parallel requests
+            // were causing intermittent timeouts in GitHub Actions.
             while (hasNext) {
-              const payload = await fetchJson(`https://api.jikan.moe/v4/seasons/now?page=${page}`);
+              const payload = await fetchJson(
+                `https://api.jikan.moe/v4/seasons/now?page=${page}&limit=25`,
+                `Jikan current-season page ${page}`
+              );
               for (const anime of payload.data || []) {
                 if (anime.mal_id) ids.add(Number(anime.mal_id));
               }
               hasNext = Boolean(payload.pagination?.has_next_page);
               page += 1;
-              if (hasNext) await sleep(450); // Stay below Jikan's public rate limit.
+              if (hasNext) await sleep(1300);
             }
             return ids;
+          }
+
+          function finishDateValue(anime) {
+            const value = anime.finish_date || anime.finish_date_string || anime.finished || anime.finishDate;
+            if (!value) return 0;
+            const timestamp = Date.parse(value);
+            return Number.isNaN(timestamp) ? 0 : timestamp;
           }
 
           function mapItem(anime) {
@@ -68,33 +96,50 @@ jobs:
               url: id ? `https://myanimelist.net/anime/${id}` : `https://myanimelist.net${anime.anime_url || ""}`,
               watched: Number(anime.num_watched_episodes || 0),
               total: Number(anime.anime_num_episodes || 0),
-              score: Number(anime.score || 0)
+              score: Number(anime.score || 0),
+              finishDate: anime.finish_date || anime.finish_date_string || anime.finished || ""
             };
           }
 
           (async () => {
-            const [watchingRaw, completedRaw, currentSeasonIds] = await Promise.all([
-              fetchJson(`https://myanimelist.net/animelist/${encodeURIComponent(user)}/load.json?status=1&offset=0`),
-              fetchJson(`https://myanimelist.net/animelist/${encodeURIComponent(user)}/load.json?status=2&order=5&offset=0`),
-              fetchCurrentSeasonIds()
-            ]);
+            // Keep requests sequential instead of Promise.all: the Jikan call
+            // was the failing leg in the previous workflow run.
+            const watchingRaw = await fetchJson(
+              `https://myanimelist.net/animelist/${encodeURIComponent(user)}/load.json?status=1&offset=0`,
+              "MAL currently-watching list"
+            );
+            const completedRaw = await fetchJson(
+              // order=7 is MAL's finished-date ordering (not last-updated order=5).
+              `https://myanimelist.net/animelist/${encodeURIComponent(user)}/load.json?status=2&order=7&offset=0`,
+              "MAL completed list"
+            );
+            const currentSeasonIds = await fetchCurrentSeasonIds();
 
-            // Keep only entries that are both on this user's MAL Watching list and airing now.
             const seasonalWatching = (watchingRaw || [])
               .filter((anime) => currentSeasonIds.has(getMalId(anime)))
               .map(mapItem);
+
+            // MAL returns the completed list in finished-date order. If the
+            // response includes explicit finish dates, sort newest first too.
+            const completedWithDates = (completedRaw || []).map((anime, index) => ({ anime, index }));
+            if (completedWithDates.some(({ anime }) => finishDateValue(anime) > 0)) {
+              completedWithDates.sort((a, b) =>
+                finishDateValue(b.anime) - finishDateValue(a.anime) || a.index - b.index
+              );
+            }
+            const last12Completed = completedWithDates.slice(0, 12).map(({ anime }) => mapItem(anime));
 
             const output = {
               updatedAt: new Date().toISOString(),
               season: "current",
               watching: seasonalWatching,
-              completed: (completedRaw || []).slice(0, 12).map(mapItem)
+              completed: last12Completed
             };
 
             fs.writeFileSync("mal-data.json", JSON.stringify(output, null, 2) + "\n");
-            console.log(`Synced ${output.watching.length} currently airing shows from ${user}'s Watching list and ${output.completed.length} completed shows.`);
+            console.log(`Synced ${output.watching.length} currently airing shows and ${output.completed.length} recently completed shows for ${user}.`);
           })().catch((error) => {
-            console.error(error);
+            console.error("MAL sync failed:", error);
             process.exitCode = 1;
           });
           NODE
