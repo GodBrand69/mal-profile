@@ -694,8 +694,8 @@
 
         // Merge favorites3x3 from mal-data.json if present
         if (Array.isArray(data.favorites3x3) && data.favorites3x3.length) {
-          active3x3 = data.favorites3x3;
-          render3x3(active3x3);
+          CONFIG.grid3x3Items = data.favorites3x3;
+          render3x3();
         }
 
         badgeText.textContent = "MAL LIVE SYNC";
