@@ -15,7 +15,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch MAL Airing, Recently Completed & 3x3 Posters
+      - name: Fetch MAL Seasonal Watching, Recently Completed & 3x3 Posters
         env:
           MAL_USER: "GodBrandxDD"
         run: |
@@ -45,39 +45,92 @@ jobs:
               return res.json();
             }
 
-            // Upgrade MAL thumbnail URLs to full-res covers
             function cleanImage(url) {
               if (!url) return "";
               return url.replace(/\/r\/\d+x\d+\//, "/");
             }
 
-            // Parse MAL finish_date_string (handles "MM-DD-YY" and "YYYY-MM-DD")
-            function parseFinishDate(str) {
-              if (!str || typeof str !== "string") return 0;
-              const clean = str.trim();
-              if (!clean || clean.includes("00")) return 0;
+            // Auto-detect MM-DD-YY vs DD-MM-YY across MAL date strings
+            function detectDayFirst(items, field) {
+              for (const item of items) {
+                const s = (item[field] || "").trim();
+                const m = s.match(/^(\d{2})-(\d{2})-(\d{2})$/);
+                if (!m) continue;
+                const a = Number(m[1]), b = Number(m[2]);
+                if (a > 12) return true;  // DD-MM-YY
+                if (b > 12) return false; // MM-DD-YY
+              }
+              return false; // MAL default is MM-DD-YY
+            }
 
-              // YYYY-MM-DD
-              if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
-                return new Date(clean).getTime() || 0;
+            function parseMalDate(str, dayFirst = false) {
+              if (!str || typeof str !== "string") return 0;
+              const s = str.trim();
+              if (!s || s.includes("00")) return 0;
+
+              if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+                return new Date(s).getTime() || 0;
               }
-              // MM-DD-YY (MAL default)
-              const m = clean.match(/^(\d{2})-(\d{2})-(\d{2})$/);
+              const m = s.match(/^(\d{2})-(\d{2})-(\d{2})$/);
               if (m) {
-                const [, mm, dd, yy] = m;
-                const year = Number(yy) >= 70 ? 1900 + Number(yy) : 2000 + Number(yy);
-                return new Date(year, Number(mm) - 1, Number(dd)).getTime() || 0;
+                const a = Number(m[1]), b = Number(m[2]), yy = Number(m[3]);
+                const year = yy >= 70 ? 1900 + yy : 2000 + yy;
+                const month = dayFirst ? b : a;
+                const day = dayFirst ? a : b;
+                return new Date(year, month - 1, day).getTime() || 0;
               }
-              return Date.parse(clean) || 0;
+              return Date.parse(s) || 0;
+            }
+
+            async function fetchPoster(malId) {
+              // Primary: Jikan API
+              for (let attempt = 0; attempt < 2; attempt++) {
+                try {
+                  const jikan = await fetchJson(`https://api.jikan.moe/v4/anime/${malId}`);
+                  const img =
+                    jikan?.data?.images?.jpg?.large_image_url ||
+                    jikan?.data?.images?.jpg?.image_url ||
+                    "";
+                  if (img) return img;
+                } catch (_) {}
+                await sleep(1000);
+              }
+              // Fallback: scrape og:image directly from MAL anime page
+              try {
+                const res = await fetch(`https://myanimelist.net/anime/${malId}`, {
+                  headers: { "User-Agent": "Mozilla/5.0" }
+                });
+                if (res.ok) {
+                  const html = await res.text();
+                  const match = html.match(/property="og:image"\s+content="([^"]+)"/);
+                  if (match && match[1]) return match[1];
+                }
+              } catch (_) {}
+              return "";
             }
 
             (async () => {
-              // 1. Watching: only currently airing anime (anime_airing_status === 1)
+              // 1. WATCHING THIS SEASON
+              // Current season window (e.g. Oct-Dec for Fall) + active 2-cour shows from previous season
+              const now = new Date();
+              const year = now.getFullYear();
+              const seasonStartMonth = Math.floor(now.getMonth() / 3) * 3; // 0, 3, 6, 9
+              const currentSeasonStart = new Date(year, seasonStartMonth, 1).getTime() - 15 * 86400000;
+              const prevSeasonStart = new Date(year, seasonStartMonth - 3, 1).getTime() - 15 * 86400000;
+
               const watchingRaw = await fetchJson(
                 `https://myanimelist.net/animelist/${user}/load.json?status=1&offset=0`
               );
-              const watchingAiring = watchingRaw
-                .filter((a) => a.anime_airing_status === 1)
+              const watchDayFirst = detectDayFirst(watchingRaw, "anime_start_date_string");
+
+              const watchingSeasonal = watchingRaw
+                .filter((a) => {
+                  const startTs = parseMalDate(a.anime_start_date_string, watchDayFirst);
+                  if (!startTs) return false;
+                  const startedThisSeason = startTs >= currentSeasonStart;
+                  const activeTwoCour = a.anime_airing_status === 1 && startTs >= prevSeasonStart;
+                  return startedThisSeason || activeTwoCour;
+                })
                 .map((a) => ({
                   title: a.anime_title,
                   image: cleanImage(a.anime_image_path),
@@ -87,10 +140,12 @@ jobs:
                   score: a.score || 0,
                 }));
 
-              // 2. Completed: sort by actual finish_date_string (newest finished first)
+              // 2. LAST 12 COMPLETED (order=2 sorts by MAL Finish Date descending)
               const completedRaw = await fetchJson(
-                `https://myanimelist.net/animelist/${user}/load.json?status=2&order=5&offset=0`
+                `https://myanimelist.net/animelist/${user}/load.json?status=2&order=2&offset=0`
               );
+              const compDayFirst = detectDayFirst(completedRaw, "finish_date_string");
+
               const completedSorted = completedRaw
                 .map((a) => ({
                   title: a.anime_title,
@@ -100,45 +155,36 @@ jobs:
                   total: a.anime_num_episodes || 0,
                   score: a.score || 0,
                   finishDate: a.finish_date_string || "",
-                  finishTs: parseFinishDate(a.finish_date_string),
+                  finishTs: parseMalDate(a.finish_date_string, compDayFirst),
                 }))
                 .filter((a) => a.finishTs > 0)
                 .sort((a, b) => b.finishTs - a.finishTs)
                 .slice(0, 12)
                 .map(({ finishTs, ...rest }) => rest);
 
-              // 3. 3x3 Favorites: fetch official posters via Jikan API (rate-limit safe)
+              // 3. 3x3 FAVORITES POSTERS
               const favorites3x3 = [];
               for (const fav of FAVORITES_3X3) {
-                let image = "";
-                try {
-                  const jikan = await fetchJson(`https://api.jikan.moe/v4/anime/${fav.malId}`);
-                  image =
-                    jikan?.data?.images?.jpg?.large_image_url ||
-                    jikan?.data?.images?.jpg?.image_url ||
-                    "";
-                } catch (e) {
-                  console.warn(`Could not fetch poster for ${fav.title}: ${e.message}`);
-                }
+                const image = await fetchPoster(fav.malId);
                 favorites3x3.push({
                   malId: fav.malId,
                   title: fav.title,
                   image,
                   url: `https://myanimelist.net/anime/${fav.malId}`,
                 });
-                await sleep(450);
+                await sleep(600);
               }
 
               const output = {
                 updatedAt: new Date().toISOString(),
-                watching: watchingAiring,
+                watching: watchingSeasonal,
                 completed: completedSorted,
                 favorites3x3,
               };
 
               fs.writeFileSync("mal-data.json", JSON.stringify(output, null, 2));
               console.log(
-                `Synced ${output.watching.length} airing watching, ${output.completed.length} recently finished, and ${output.favorites3x3.filter(f => f.image).length}/9 3x3 posters.`
+                `Synced ${output.watching.length} seasonal watching, ${output.completed.length} recently finished, and ${output.favorites3x3.filter(f => f.image).length}/9 3x3 posters.`
               );
             })();
           '
