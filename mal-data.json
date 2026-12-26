@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T12:19:32.231Z",
+  "updatedAt": "2026-12-26T21:19:43.666Z",
   "watching": [
     {
       "title": "Ao no Hako Season 2",
@@ -24,17 +24,18 @@
       "watched": 0,
       "total": 12,
       "score": 0
-    },
+    }
+  ],
+  "completed": [
     {
       "title": "Seitokai ni mo Ana wa Aru!",
       "image": "https://cdn.myanimelist.net/images/anime/1877/160134.jpg?s=bc3296adf5c2bab2afc61ac5c88628ed",
       "url": "https://myanimelist.net/anime/61578/Seitokai_ni_mo_Ana_wa_Aru",
-      "watched": 0,
+      "watched": 12,
       "total": 12,
-      "score": 0
-    }
-  ],
-  "completed": [
+      "score": 9,
+      "finishDate": "27-12-26"
+    },
     {
       "title": "Tokyo Revengers: Santen Sensou-hen",
       "image": "https://cdn.myanimelist.net/images/anime/1321/159720.jpg?s=22c0b41f8ae6229a317e5e4cefd104b0",
@@ -133,15 +134,6 @@
       "total": 6,
       "score": 8,
       "finishDate": "22-11-26"
-    },
-    {
-      "title": "Tengen Toppa Gurren Lagann",
-      "image": "https://cdn.myanimelist.net/images/anime/4/5123.jpg?s=ea53808ecf45b91df0ce86a856084fd3",
-      "url": "https://myanimelist.net/anime/2001/Tengen_Toppa_Gurren_Lagann",
-      "watched": 27,
-      "total": 27,
-      "score": 10,
-      "finishDate": "14-11-26"
     }
   ],
   "favorites3x3": [
