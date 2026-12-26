@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T04:17:59.614Z",
+  "updatedAt": "2026-12-26T12:19:32.231Z",
   "watching": [
     {
       "title": "Ao no Hako Season 2",
@@ -32,25 +32,27 @@
       "watched": 0,
       "total": 12,
       "score": 0
+    }
+  ],
+  "completed": [
+    {
+      "title": "Tokyo Revengers: Santen Sensou-hen",
+      "image": "https://cdn.myanimelist.net/images/anime/1321/159720.jpg?s=22c0b41f8ae6229a317e5e4cefd104b0",
+      "url": "https://myanimelist.net/anime/59088/Tokyo_Revengers__Santen_Sensou-hen",
+      "watched": 13,
+      "total": 13,
+      "score": 7,
+      "finishDate": "26-12-26"
     },
     {
       "title": "Toaru Anbu no Item",
       "image": "https://cdn.myanimelist.net/images/anime/1531/159988.jpg?s=ce63f482ea73168706573c7955dfcbb4",
       "url": "https://myanimelist.net/anime/61014/Toaru_Anbu_no_Item",
-      "watched": 0,
+      "watched": 11,
       "total": 11,
-      "score": 0
+      "score": 7,
+      "finishDate": "26-12-26"
     },
-    {
-      "title": "Tokyo Revengers: Santen Sensou-hen",
-      "image": "https://cdn.myanimelist.net/images/anime/1321/159720.jpg?s=22c0b41f8ae6229a317e5e4cefd104b0",
-      "url": "https://myanimelist.net/anime/59088/Tokyo_Revengers__Santen_Sensou-hen",
-      "watched": 0,
-      "total": 13,
-      "score": 0
-    }
-  ],
-  "completed": [
     {
       "title": "Hotaru no Yomeiri",
       "image": "https://cdn.myanimelist.net/images/anime/1172/159893.jpg?s=e54eefc0cbe4ddea0ae6e3b1574d1447",
@@ -140,24 +142,6 @@
       "total": 27,
       "score": 10,
       "finishDate": "14-11-26"
-    },
-    {
-      "title": "3-gatsu no Lion 2nd Season",
-      "image": "https://cdn.myanimelist.net/images/anime/3/88469.jpg?s=7f1fa196f724070780755a44e30af80e",
-      "url": "https://myanimelist.net/anime/35180/3-gatsu_no_Lion_2nd_Season",
-      "watched": 22,
-      "total": 22,
-      "score": 10,
-      "finishDate": "07-11-26"
-    },
-    {
-      "title": "3-gatsu no Lion",
-      "image": "https://cdn.myanimelist.net/images/anime/1590/154000.jpg?s=3c1542f94c1d28ea5b8a3a7d58745e05",
-      "url": "https://myanimelist.net/anime/31646/3-gatsu_no_Lion",
-      "watched": 22,
-      "total": 22,
-      "score": 8,
-      "finishDate": "30-10-26"
     }
   ],
   "favorites3x3": [
