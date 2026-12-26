@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T18:15:03.106Z",
+  "updatedAt": "2026-12-26T04:17:59.614Z",
   "watching": [
     {
       "title": "Ao no Hako Season 2",
@@ -15,14 +15,6 @@
       "url": "https://myanimelist.net/anime/61967/Black_Clover_2nd_Season",
       "watched": 0,
       "total": 13,
-      "score": 0
-    },
-    {
-      "title": "Hotaru no Yomeiri",
-      "image": "https://cdn.myanimelist.net/images/anime/1172/159893.jpg?s=e54eefc0cbe4ddea0ae6e3b1574d1447",
-      "url": "https://myanimelist.net/anime/63293/Hotaru_no_Yomeiri",
-      "watched": 0,
-      "total": 12,
       "score": 0
     },
     {
@@ -59,6 +51,15 @@
     }
   ],
   "completed": [
+    {
+      "title": "Hotaru no Yomeiri",
+      "image": "https://cdn.myanimelist.net/images/anime/1172/159893.jpg?s=e54eefc0cbe4ddea0ae6e3b1574d1447",
+      "url": "https://myanimelist.net/anime/63293/Hotaru_no_Yomeiri",
+      "watched": 12,
+      "total": 12,
+      "score": 7,
+      "finishDate": "26-12-26"
+    },
     {
       "title": "Koori no Jouheki 2nd Season",
       "image": "https://cdn.myanimelist.net/images/anime/1963/159754.jpg?s=9bfc2f34d376875336e507f4a747381e",
@@ -157,15 +158,6 @@
       "total": 22,
       "score": 8,
       "finishDate": "30-10-26"
-    },
-    {
-      "title": "Bleach: Sennen Kessen-hen - Kashin-tan",
-      "image": "https://cdn.myanimelist.net/images/anime/1275/158595.jpg?s=47e9600ef169bbf9bca03802af16a966",
-      "url": "https://myanimelist.net/anime/60636/Bleach__Sennen_Kessen-hen_-_Kashin-tan",
-      "watched": 10,
-      "total": 10,
-      "score": 9,
-      "finishDate": "26-10-26"
     }
   ],
   "favorites3x3": [
