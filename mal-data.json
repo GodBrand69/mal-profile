@@ -1,14 +1,6 @@
 {
-  "updatedAt": "2026-12-27T12:33:32.794Z",
+  "updatedAt": "2026-12-27T21:50:06.454Z",
   "watching": [
-    {
-      "title": "Ao no Hako Season 2",
-      "image": "https://cdn.myanimelist.net/images/anime/1990/160267.jpg?s=b99b929bf9e48d31ce9931f35f92262a",
-      "url": "https://myanimelist.net/anime/61323/Ao_no_Hako_Season_2",
-      "watched": 0,
-      "total": 12,
-      "score": 0
-    },
     {
       "title": "Black Clover 2nd Season",
       "image": "https://cdn.myanimelist.net/images/anime/1857/160133.jpg?s=77bb36327760fdf8aab37577b17a58a3",
@@ -19,6 +11,15 @@
     }
   ],
   "completed": [
+    {
+      "title": "Ao no Hako Season 2",
+      "image": "https://cdn.myanimelist.net/images/anime/1990/160267.jpg?s=b99b929bf9e48d31ce9931f35f92262a",
+      "url": "https://myanimelist.net/anime/61323/Ao_no_Hako_Season_2",
+      "watched": 12,
+      "total": 12,
+      "score": 8,
+      "finishDate": "28-12-26"
+    },
     {
       "title": "Seitokai ni mo Ana wa Aru!",
       "image": "https://cdn.myanimelist.net/images/anime/1877/160134.jpg?s=bc3296adf5c2bab2afc61ac5c88628ed",
@@ -117,15 +118,6 @@
       "total": 12,
       "score": 8,
       "finishDate": "06-12-26"
-    },
-    {
-      "title": "FLCL",
-      "image": "https://cdn.myanimelist.net/images/anime/7/77356.jpg?s=cea42bd34b6b6cf6c626364a2d75496b",
-      "url": "https://myanimelist.net/anime/227/FLCL",
-      "watched": 6,
-      "total": 6,
-      "score": 8,
-      "finishDate": "22-11-26"
     }
   ],
   "favorites3x3": [
