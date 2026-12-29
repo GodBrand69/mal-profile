@@ -1,16 +1,16 @@
 {
-  "updatedAt": "2026-12-29T14:26:50.394Z",
-  "watching": [
+  "updatedAt": "2026-12-29T23:00:08.182Z",
+  "watching": [],
+  "completed": [
     {
       "title": "Black Clover 2nd Season",
       "image": "https://cdn.myanimelist.net/images/anime/1857/160133.jpg?s=77bb36327760fdf8aab37577b17a58a3",
       "url": "https://myanimelist.net/anime/61967/Black_Clover_2nd_Season",
-      "watched": 0,
+      "watched": 13,
       "total": 13,
-      "score": 0
-    }
-  ],
-  "completed": [
+      "score": 8,
+      "finishDate": "30-12-26"
+    },
     {
       "title": "Ao no Hako Season 2",
       "image": "https://cdn.myanimelist.net/images/anime/1990/160267.jpg?s=b99b929bf9e48d31ce9931f35f92262a",
@@ -109,15 +109,6 @@
       "total": 12,
       "score": 7,
       "finishDate": "18-12-26"
-    },
-    {
-      "title": "Fool Night",
-      "image": "https://cdn.myanimelist.net/images/anime/1565/160885.jpg?s=ae3960b1ccbb935ec87640ec2324c9c3",
-      "url": "https://myanimelist.net/anime/64459/Fool_Night",
-      "watched": 12,
-      "total": 12,
-      "score": 8,
-      "finishDate": "06-12-26"
     }
   ],
   "favorites3x3": [
