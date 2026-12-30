@@ -1,7 +1,16 @@
 {
-  "updatedAt": "2026-12-30T04:41:14.069Z",
+  "updatedAt": "2026-12-30T13:34:18.999Z",
   "watching": [],
   "completed": [
+    {
+      "title": "Grotesqqque",
+      "image": "https://cdn.myanimelist.net/images/anime/1865/158895.jpg?s=97a820cff54770903e40d26d62b9823e",
+      "url": "https://myanimelist.net/anime/59217/Grotesqqque",
+      "watched": 3,
+      "total": 3,
+      "score": 8,
+      "finishDate": "30-12-26"
+    },
     {
       "title": "Black Clover 2nd Season",
       "image": "https://cdn.myanimelist.net/images/anime/1857/160133.jpg?s=77bb36327760fdf8aab37577b17a58a3",
@@ -100,15 +109,6 @@
       "total": 12,
       "score": 6,
       "finishDate": "21-12-26"
-    },
-    {
-      "title": "FX Senshi Kurumi-chan",
-      "image": "https://cdn.myanimelist.net/images/anime/1928/160253.jpg?s=03b19ac914b6eaa9a703a8103ca30cba",
-      "url": "https://myanimelist.net/anime/63337/FX_Senshi_Kurumi-chan",
-      "watched": 12,
-      "total": 12,
-      "score": 7,
-      "finishDate": "18-12-26"
     }
   ],
   "favorites3x3": [
